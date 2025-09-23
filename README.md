@@ -1,1 +1,1 @@
-zhiminwang's personal page  www.zhiminwangss.github.io
+zhiminwang's personal page  zhiminwangss.github.io
