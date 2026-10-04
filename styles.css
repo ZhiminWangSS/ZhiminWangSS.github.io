@@ -61,6 +61,17 @@ body * {
     width: 70%;
     margin: 0 auto;
   }
+
+  .desktop-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+
+  .desktop-nav a {
+    float: none !important;
+  }
   
   .home {
     width: 80%;
