@@ -1,2 +1,9 @@
-theme: jekyll-theme-minimal
-image: https://github.com/xuaikun/xuaikun.github.io/blob/main/photo.JPG
+title: Zhimin Wang
+description: Embodied intelligence, navigation, and multi-agent collaboration
+url: https://zhiminwangss.github.io
+exclude:
+  - tools
+  - local-media
+  - dist
+  - docs
+  - README.md

@@ -1,1 +1,9 @@
 .idea
+.DS_Store
+dist/
+local-media/
+.preview-media.json
+__pycache__/
+
+# Internal source provenance and client publication notes stay local.
+/docs/CONTENT_AND_RELEASE.md

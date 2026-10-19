@@ -1,370 +1,171 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zhimin Wang</title>
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!--Montserrat font-->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css" />
-    <script src="https://unpkg.com/feather-icons@4.28.0/dist/feather.min.js"></script>
-
-    <!-- Google Analytics tracking code -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E01MYK6N92"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-E01MYK6N92');
-  </script>
-
-
-  </head>
-
-
-  <body>
-    <section>
-      <!-- MOBILE NAVIGATION -->
-      <div class="w3-container w3-padding-16 w3-border-bottom w3-hide-medium w3-hide-large">
-        <a href="#home" class="w3-bar-item w3-button w3-hover-none">HOME</a>
-        <a href="javascript:void(0)" class="w3-bar-item w3-button w3-right w3-hide-large w3-hide-medium" onclick="toggleNavigation()">&#9776;</a>
-      </div>
-      <div id="mobile-nav" class="w3-bar-block w3-hide w3-hide-large w3-hide-medium w3-sticky">
-
-          <a href="#about" class="w3-bar-item w3-button" onclick="toggleNavigation()">ABOUT</a>
-          <a href="#news" class="w3-bar-item w3-button" onclick="toggleNavigation()">NEWS</a>
-          <a href="#research" class="w3-bar-item w3-button" onclick="toggleNavigation()">RESEARCH</a>
-          <a href="#education" class="w3-bar-item w3-button" onclick="toggleNavigation()">EDUCATION</a>
-          <a href="#publication" class="w3-bar-item w3-button" onclick="toggleNavigation()">PUBLICATIONS</a>
-          <a href="#experience" class="w3-bar-item w3-button" onclick="toggleNavigation()">EXPERIENCE</a>
-          <a href="#awards" class="w3-bar-item w3-button" onclick="toggleNavigation()">AWARDS</a>
-          <a href="#service" class="w3-bar-item w3-button" onclick="toggleNavigation()">ACADEMIC WORK</a>
-          <a href="#contact" class="w3-bar-item w3-button" onclick="toggleNavigation()">CONTACT</a>
-
-      </div>
-
-      <!-- SOCIAL SECTION -->
-      <section class="image-section w3-quarter w3-fixed w3-padding-small">
-        <!--IMAGE/AVATAR-->
-<!--        <img src="picture/moments/graduation/my_girl.jpg" class="w3-circle w3-border w3-border-sand" style="border-width: 3px !important;" />-->
-        <img src="picture/home/undergraduate.jpg" class="w3-circle w3-border w3-border-sand" style="border-width: 3px !important;" />
-        <!-- <img src="picture/home/cuhksz_graduate2.jpg" class="w3-square w3-border w3-border-sand" style="border-width: 3px !important;" /> -->
-        <!--SCIAL NETWORK BUTTONS-->
-        <div class="links w3-margin-top w3-padding-small">
-          <!-- <a class="icon-link w3-text-sand w3-hover-text-amber" href="#facebook" target="_blank">
-              <i data-feather="facebook"></i>
-          </a> -->
-          <!-- <a class="icon-link w3-text-sand w3-hover-text-amber" href="#instagram" target="_blank">
-             <i data-feather="instagram"></i> -->
-          <!-- </a> -->
-           <!--
-          <a class="icon-link w3-text-sand w3-hover-text-amber" href="https://twitter.com/Whocare0202" target="_blank">
-             <i data-feather="twitter"></i>
-          </a>
-          <a class="icon-link w3-text-sand w3-hover-text-amber" href="https://www.linkedin.com/in/%E5%87%AF%E6%BA%90-%E8%83%A1-01295629b/" target="_blank">
-             <i data-feather="linkedin"></i>
-          </a>
-           -->
-        </div>
-        <!--CV DOWNLOAD BUTTON-->
-        <div class="w3-container w3-padding-10">
-          <a href="pdf/王智民简历_202609.docx" class="w3-amber w3-hover-amber w3-button w3-round-small w3-hover-deep-orange w3-padding-medium" download="zhiminwang_cv_202609.docx">
-            <i data-feather="arrow-down" style="vertical-align: -0.35em;"></i>
-            <span class="w3-margin-left download-text">DOWNLOAD CV</span>
-          </a>
-        </div>
-        <div class="w3-container w3-padding-16">
-          <a href="pdf/王智民简历_202609.docx" class="w3-amber w3-hover-amber w3-button w3-round-small w3-hover-deep-orange w3-padding-medium" download="zhiminwang_cv_202609.docx">
-            <i data-feather="arrow-down" style="vertical-align: -0.35em;"></i>
-            <span class="w3-margin-left download-text">个 人 简 历</span>
-          </a>
-        </div>
-      </section>
-
-      <!--CV CONTENT SECTION-->
-      <section class="w3-threequarter w3-padding-large w3-right">
-        <!--DESKTOP NAVIGATION-->
-        <div class="desktop-nav w3-container w3-padding-large w3-border-bottom w3-hide-small">
-          <a href="#home" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green">HOME</a>
-
-          <!-- <a href="#home" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;" onclick="toggleNavigation()">LIFE</a> -->
-          <a href="#contact" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;" onclick="toggleNavigation()">CONTACT</a>
-          <a href="#awards" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;">AWARDS</a>
-          <a href="#experience" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;" onclick="toggleNavigation()">EXPERIENCE</a>
-          <a href="#service" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;">ACADEMIC WORK</a>
-          <a href="#publication" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;" onclick="toggleNavigation()">PUBLICATION</a>
-          <a href="#education" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;">EDUCATION</a>
-          <a href="#research" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;" onclick="toggleNavigation()">RESEARCH</a>
-          <a href="#about" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;" onclick="toggleNavigation()">ABOUT</a>
-          <a href="#news" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;">NEWS</a>
-
-
-
-        </div>
-<style>
-    .inline {
-      display: inline;
-    }
-
-    .red-text {
-      color: red;
-    }
-
-    .blue-text {
-      color: blue;
-    }
-
-    .left-align {
-      float: left;
-    }
-
-    .right-align {
-      float: right;
-    }
-</style>
-
-
-
-
-        <div class="content-container w3-margin-top-2">
-          <!--HOME SECTION-->
-          <div id="home" class="home w3-container w3-margin-top-4 w3-cursive">
-            <!-- <p style="font-style: italic; font-size:x-large;">"The mind is the limit. When you face your struggles, you overcome them."</p> -->
-            <h1 style="text-align: center;"> Zhimin Wang</h1>
-             <h2 style="text-align: center;">(王智民)</h2>
-            <!-- <p>Wenyi Zhang (Morty)</p> -->
-          </div>
-
-
-          <!--ABOUT SECTION-->
-          <div id="about" class="w3-container w3-margin-top-10-percent w3-cursive w3-large">
-            <h3 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">ABOUT</h3>
-            <p class="w3-margin-top-2">
-              Hi! I am a Ph.D. student in Electronic Information at Tsinghua University, advised by <a href="http://zwang.inflexionlab.org/">Prof. Zhi Wang</a>. I work with MMLab@SIGS in the Agentic and Embodied Large Model Training Group. I received my bachelor's degree from Shandong University in 2025.</p>
-          </div>
-
-          <div id="news" class="w3-container w3-margin-top-2 w3-cursive w3-large">
-            <h3 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">NEWS</h3>
-            <ul>
-              <li><h5>[2026/09] <b>SeekVLN</b> is available on <a href="https://arxiv.org/pdf/2609.37353" target="_blank" rel="noopener noreferrer">arXiv</a>. Visit the <a href="https://zhiminwangss.github.io/seekvln-project/" target="_blank" rel="noopener noreferrer">project page</a>.</h5></li>
-              <li><h5>[2026] <b>DeCoPatch</b> was accepted to ECCV 2026.</h5></li>
-              <li><h5>[2026/01] <b>Learning with Challenges</b> is available on <a href="https://arxiv.org/abs/2601.22781" target="_blank" rel="noopener noreferrer">arXiv</a>.</h5></li>
-              <li><h5>[2025/12] <b>Large Language Models as Generalist Policies for Network Optimization</b> is available on <a href="https://arxiv.org/abs/2512.11839" target="_blank" rel="noopener noreferrer">arXiv</a>.</h5></li>
-              <li><h5>[2025/09] <b>CoBel-World</b> is available on <a href="https://arxiv.org/abs/2509.21981" target="_blank" rel="noopener noreferrer">arXiv</a>.</h5></li>
-            </ul>
-          </div>
-
-          <div id="research" class="w3-container w3-margin-top-2 w3-cursive w3-large">
-              <h3 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">RESEARCH INTERESTS</h3>
-              <p>I study long-horizon decision making for language model agents, including vision-language navigation, multi-agent collaboration, and GUI agents.</p>
-          </div>
-
-          <div id="education" class="w3-container w3-margin-top-2 w3-cursive w3-large">
-            <h3 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">EDUCATION</h3>
-            <ul>
-              <li><h5><b>Tsinghua University</b> — Ph.D. student in Electronic Information, Sep. 2025–present<br>Advisor: Prof. Zhi Wang; MMLab@SIGS, Agentic and Embodied Large Model Training Group</h5></li>
-              <li><h5><b>Shandong University</b> — Bachelor's degree, Sep. 2021–Jun. 2025</h5></li>
-            </ul>
-          </div>
-
-
-          <!-- -PUBLICATION SECTION-->
-          <div id="publication" class="w3-container w3-margin-top-2 w3-cursive w3-large">
-            <h3 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">PUBLICATIONS</h3>
-            <p>* denotes equal contribution.</p>
-
-            <ul>
-              <li>
-              <h5 class="inline"><b>Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation</b></h5>
-              <h5><b><i>arXiv preprint, 2026</i></b> <a class="w3-button w3-round-xxlarge w3-small w3-light-blue" href="https://arxiv.org/pdf/2609.37353" target="_blank" rel="noopener noreferrer">preprint</a> <a class="w3-button w3-round-xxlarge w3-small w3-light-blue" href="https://zhiminwangss.github.io/seekvln-project/" target="_blank" rel="noopener noreferrer">project page</a></h5>
-              <h5><strong>Zhimin Wang</strong>, Meiyuan Zhu, Duo Wu, Linjia Kang, et al.</h5>
-              <h5><b>TLDR:</b> SeekVLN learns when to gather visual evidence before acting, improving progress grounding and long-horizon vision-language navigation.</h5>
-              </li>
-              <li>
-              <h5 class="inline"><b>DeCoPatch: Revealing Causal Latent Subspaces in Vision-Language Models for GUI Grounding</b></h5>
-              <h5><b><i>ECCV 2026 <font color="red">[THU-A]</font></i></b></h5>
-              <h5>Yongkang Zhang*, Linjia Kang*, <strong>Zhimin Wang*</strong>, et al.</h5>
-              <h5><b>TLDR:</b> This work identifies low-rank causal mechanisms that affect VLM GUI grounding and improves accuracy through neuron interventions.</h5>
-              </li>
-              <li>
-              <h5 class="inline"><b>Learning with Challenges: Adaptive Difficulty-Aware Data Generation for Mobile GUI Agent Training</b></h5>
-              <h5><b><i>arXiv preprint, 2026. Under review <font color="red">[CCF-A]</font></i></b> <a class="w3-button w3-round-xxlarge w3-small w3-light-blue" href="https://arxiv.org/abs/2601.22781" target="_blank">preprint</a></h5>
-              <h5>Linjia Kang*, <strong>Zhimin Wang*</strong>, Yongkang Zhang*, et al.</h5>
-              <h5><b>TLDR:</b> This work proposes adaptive, difficulty-aware data generation and training for mobile GUI agents.</h5>
-              </li>
-              <li>
-              <h5 class="inline"><b>Large Language Models as Generalist Policies for Network Optimization</b></h5>
-              <h5><b><i>arXiv preprint, 2025. In submission to Nature Communications</i></b> <a class="w3-button w3-round-xxlarge w3-small w3-light-blue" href="https://arxiv.org/abs/2512.11839" target="_blank">preprint</a></h5>
-              <h5>Duo Wu, Linjia Kang, <strong>Zhimin Wang</strong>, et al.</h5>
-              <h5><b>TLDR:</b> This work uses LLMs as generalist experts to address real-world, large-scale network service scheduling needs in production scenarios.</h5>
-              </li>
-              <li>
-              <h5 class="inline"><b>CoBel-World: Harnessing LLM Reasoning to Build a Collaborative Belief World for Optimizing Embodied Multi-Agent Collaboration</b></h5>
-              <h5><b><i>arXiv preprint, 2025. Under review <font color="red">[CCF-A]</font></i></b> <a class="w3-button w3-round-xxlarge w3-small w3-light-blue" href="https://arxiv.org/abs/2509.21981" target="_blank">preprint</a></h5>
-              <h5><strong>Zhimin Wang*</strong>, Duo Wu*, Shaokang He*, et al.</h5>
-              <h5><b>TLDR:</b> This work leverages LLM reasoning to enable belief modeling in embodied multi-agent systems, improving collaboration while reducing coordination costs.</h5>
-              </li>
-            </ul>
-          </div>
-
-          <div id="experience" class="w3-container w3-margin-top-2 w3-cursive w3-large">
-            <h3 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">EXPERIENCE</h3>
-            <ul>
-              <li>
-                <h5><b>Seres Group</b> — Research Intern, Jul.–Aug. 2026</h5>
-                <h5>Worked on a robot vision-language navigation system and automated navigation data generation using a high-quality 3D Gaussian dataset.</h5>
-              </li>
-            </ul>
-          </div>
-
-          <div id="awards" class="w3-container w3-margin-top-2 w3-cursive w3-large">
-            <h3 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">HONORS &amp; AWARDS</h3>
-            <p>During my undergraduate studies, I received 4 national, 6 provincial, and over 20 university-level honors, scholarships, and competition awards. Highlights include:</p>
-            <ul>
-              <li><h5><b>National Scholarship for Undergraduates</b>, 2021, 2022, 2023 — the only recipient in my major for three consecutive years.</h5></li>
-              <li><h5><b>First Prize, China Undergraduate Mathematical Contest in Modeling</b> — top 0.5% nationwide.</h5></li>
-              <li><h5><b>Outstanding Student, Shandong University</b> — top 3% university-wide.</h5></li>
-              <li><h5><b>Outstanding Graduate, Shandong University</b> — top 5% university-wide.</h5></li>
-            </ul>
-          </div>
-
-          <div id="service" class="w3-container w3-margin-top-2 w3-cursive w3-large">
-            <h3 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">ACADEMIC WORK</h3>
-            <p>Teaching assistant for 64100033-200, Fundamentals of Big Data Systems (B), 2025.</p>
-          </div>
-
-          <!--Experience SECTION-->
-          <!-- <div id="experience" class="w3-container w3-margin-top-2 w3-cursive w3-large">
-            <h3 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">EXPERIENCE</h3>
-              <ul>
-                <li>
-                <h4 class="inline">Network Transmission Research Group, ByteDance, Shenzhen</h4>
-                <h5>Research Intern, from Jan. 2025 to now.</h5>
-               </li>
-               <li>
-               <h4 class="inline">Future Network of Intelligence Institute, CUHKSZ</h4>
-               <h5>Research Assistant, from Sep. 2022 to April 2024.</h5>
-              </li>
-                <li>
-                <h4 class="inline">Huawei Technologies Co., Ltd., Dongguan</h4>
-                  <h5>Software Engineer Intern, from July. 2021 to Sep. 2021.</h5>
-            </li>
-            </ul>
-          </div> -->
-
-
-          <!-- <div id="award" class="w3-container w3-margin-top-2 w3-cursive w3-large">
-            <h3 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">AWARD</h3>
-              <ul>
-                <li>
-                <h4 class="inline">Presidential Award for Outstanding Graduate Students, CUHKSZ, 2024</h4>
-                <h5>Only 10 awardee out of 1500+ postgraduate students in CUHKSZ</h5>
-               </li>
-                <li>
-                <h4 class="inline">Academic Star Nomination, JNU, 2021</h4>
-                <h5>Only 23 awardee in JNU</h5>
-               </li>
-                <li>
-                <h4 class="inline">University Scholarship of Innovative and Talented Undergraduate, JNU, 2021</h4>
-                  <h5>10000 RMB, only 30 awardee in JNU</h5>
-            </li>
-            </ul> -->
-
-
-            <!-- <div id="services" class="w3-container w3-margin-top-2 w3-cursive w3-large">
-              <h3 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">SERVICES</h3>
-              <h4 class="inline">Reviewer</h4>
-                <ul>
-                  <li>
-                  <h5>IEEE Transactions on Mobile Computing</h5>
-                  </li>
-                  <li>
-                  <h5>IEEE Transactions on Network and Service Management</h5>
-                  </li>
-                  <li>
-                    <h5>AAAI 2025</h5>
-                  </li>
-                  <li>
-                    <h5>NeurIPS 2024</h5>
-                  </li>
-                    <li>
-                    <h5>ACM Multimedia 2023</h5>
-              </li>
-              </ul>
-              <h4 class="inline">Teaching Assistant</h4>
-              <ul>
-                <li>
-                <h5>64100033-200 Big Data System (B), 2024 Fall.</h5>
-                </li>
-                <li>
-                  <h5>60250131-200 Lecture Series of Big Data Science and Applications, 2025 Spring.</h5>
-                </li>
-            </ul>
-            </div> -->
-
-            <!-- <div id="talk" class="w3-container w3-margin-top-2 w3-cursive w3-large">
-              <h3 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">TALK</h3>
-              <ul>
-                <li>
-                  <h5 class="inline"><b>NetLLM: Adapting Large Language Models for Networking</b>
-                    <p>SIGCOMM, Sydney, Australia, Aug. 6th, 2024.</p> </h5>
-                </li>
-                <li>
-                  <h5 class="inline"><b>Adapting Large Language Models for Networking</b>
-                    <p></p>The University of Göttingen, Göttingen, Germany, Virtual, Sept. 23rd, 2024.</p> </h5>
-                </li>
-                <li>
-                  <h5 class="inline"><b>NetLLM: Adapting Large Language Models for Networking</b> <a class="w3-button w3-round-xxlarge w3-small w3-light-blue" href="https://www.bilibili.com/video/BV11sDUYmEDH/?vd_source=cf89045fecc81fee5d6eec787895e476" target="_blank">recording</a>
-                    <p>AI TIME Youth Talk, Virtual, Oct. 30th, 2024.</p> </h5>
-                </li>
-            </ul>
-             
-            </div> -->
-
-          <!--CONTACT SECTION-->
-          <div id="contact" class="w3-container w3-margin-top-2-percent w3-cursive w3-large">
-            <h3 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">CONTACT</h3>
-            <div class="w3-margin-top-2" style="font-weight: 500;">
-              <p>Name: Zhimin Wang (王智民)</p>
-              <p>Address: Information Building Tsinghua Campus, University Town of Shenzhen, P. R. China</p>
-              <p>E-mail: wangzhim25@mails.tsinghua.edu.cn / 2391604943@qq.com</p>
-            </div>
-          </div>
-
-<div style="text-align: center;">
-  <!-- <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=h7iLFRCDGHEbTRSQRJkKlTs6pnyREar8MxhBmGCXWdA&cl=ffffff&w=a"></script>  -->
-  <!-- <a href="https://mapmyvisitors.com/web/1bvl3"  title="Visit tracker"><img src="https://mapmyvisitors.com/map.png?d=ZHnK4RQDfl1b7lV7AGtHbeQzdOQ8mPdZp15ySBR8CTg&cl=ffffff" /></a>  -->
-        <!-- 地图小部件代码结束 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zhimin Wang, Ph.D. student at Tsinghua University. Publications in embodied intelligence, vision-language navigation, multi-agent collaboration, and language model agents.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Zhimin Wang | Tsinghua University</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261019-warm">
+  <script src="site.js?v=20261019-public" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="#home" aria-label="Zhimin Wang, home">Zhimin Wang</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#publication">Publications</a>
+      <a href="#demo">Demo</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="page">
+  <section id="home" class="profile" aria-labelledby="profile-title">
+    <span id="about" class="section-anchor" aria-hidden="true"></span>
+    <img class="portrait" src="assets/images/portrait.webp" width="700" height="644" alt="Zhimin Wang at his undergraduate graduation" fetchpriority="high">
+    <div class="profile-copy">
+      <h1 id="profile-title">Zhimin Wang <span lang="zh">王智民</span></h1>
+      <p class="affiliation">Ph.D. student · Electronic Information · Tsinghua University</p>
+      <p>I am advised by <a href="http://zwang.inflexionlab.org/" target="_blank" rel="noopener noreferrer">Prof. Zhi Wang</a> and work with MMLab@SIGS in the Agentic and Embodied Large Model Training Group. I received my bachelor’s degree from Shandong University in 2025.</p>
+      <p id="research">My research focuses on long-horizon decision making for language model agents, including vision-language navigation, multi-agent collaboration, and GUI agents.</p>
+      <div class="profile-links"><a href="mailto:wangzhim25@mails.tsinghua.edu.cn">Email</a><a href="pdf/王智民简历_202609.docx" download="zhiminwang_cv_202609.docx">CV</a></div>
     </div>
-        <!--FOOTER-->
-        <!-- Footer. This section contains an ad for W3Schools Spaces. You can leave it to support us. -->
-        <footer class="w3-container w3-border-top w3-center w3-margin-top-4">
-          <p>© 2026 Zhimin Wang</p>
-          <p class="w3-small">Thanks</p>
-          <!-- <a class="w3-button w3-round-xxlarge w3-small w3-light-grey" href="https://www.w3schools.com/spaces" target="_blank">Start now</a>  -->
-        <!-- End footer -->
-        </footer>
+  </section>
 
-        <!--END OF CV SECTION-->
-    <script>
-      // Function to toggle mobile navigation
-      function toggleNavigation() {
-        let nav = document.getElementById("mobile-nav");
-        if (nav.classList.contains('w3-show')) {
-          nav.classList.remove('w3-show');
-        } else { 
-          nav.classList.add('w3-show');
-        }
-      }
-    </script>
-    <script>
-      // Script to load feather icons
-      feather.replace()
-    </script>
-  </body>
+  <section id="news" class="section news" aria-labelledby="news-title">
+    <h2 id="news-title">News</h2>
+    <ul class="news-list">
+      <li><time datetime="2026-09">Sep. 2026</time><span><a href="https://arxiv.org/pdf/2609.37353" target="_blank" rel="noopener noreferrer">SeekVLN</a> is available on arXiv. <a href="https://zhiminwangss.github.io/seekvln-project/" target="_blank" rel="noopener noreferrer">Project page</a>.</span></li>
+      <li><time datetime="2026">2026</time><span>DeCoPatch was accepted to ECCV 2026.</span></li>
+      <li><time datetime="2026-01">Jan. 2026</time><span><a href="https://arxiv.org/abs/2601.22781" target="_blank" rel="noopener noreferrer">Learning with Challenges</a> is available on arXiv.</span></li>
+      <li><time datetime="2025-12">Dec. 2025</time><span><a href="https://arxiv.org/abs/2512.11839" target="_blank" rel="noopener noreferrer">Generalist Policies for Network Optimization</a> is available on arXiv.</span></li>
+      <li><time datetime="2025-09">Sep. 2025</time><span><a href="https://arxiv.org/abs/2509.21981" target="_blank" rel="noopener noreferrer">CoBel-World</a> is available on arXiv.</span></li>
+    </ul>
+  </section>
+
+  <section id="publication" class="section" aria-labelledby="publication-title">
+    <div class="section-heading"><h2 id="publication-title">Publications</h2><p>* Equal contribution</p></div>
+    <div class="paper-list">
+    <article class="paper">
+      <button class="figure-button" data-figure="assets/images/seekvln-framework.webp" data-caption="Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation" aria-label="Enlarge Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation figure">
+        <img src="assets/images/seekvln-framework.webp" width="1400" height="788" loading="lazy" alt="SeekVLN framework: evidence-seeking navigation, reverse data generation, and contrastive policy optimization">
+        <span class="figure-hint" aria-hidden="true">Enlarge</span>
+      </button>
+      <div class="paper-copy">
+        <h3><a href="https://arxiv.org/pdf/2609.37353" target="_blank" rel="noopener noreferrer">Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation</a></h3>
+        <p class="authors"><strong>Zhimin Wang</strong>, Meiyuan Zhu, Duo Wu, Linjia Kang, et al.</p>
+        <p class="venue">arXiv preprint, 2026</p>
+        <p class="tldr"><strong>TL;DR:</strong> Learns when to gather visual evidence before acting to improve progress grounding in long-horizon navigation.</p>
+        <p class="paper-links"><a href="https://arxiv.org/pdf/2609.37353" target="_blank" rel="noopener noreferrer">Paper</a> <a href="https://zhiminwangss.github.io/seekvln-project/" target="_blank" rel="noopener noreferrer">Project</a></p>
+      </div>
+    </article>
+    <article class="paper">
+      <button class="figure-button" data-figure="assets/images/decopatch-overview.webp" data-caption="DeCoPatch: Revealing Causal Latent Subspaces in Vision-Language Models for GUI Grounding" aria-label="Enlarge DeCoPatch: Revealing Causal Latent Subspaces in Vision-Language Models for GUI Grounding figure">
+        <img src="assets/images/decopatch-overview.webp" width="1400" height="516" loading="lazy" alt="DeCoPatch overview: observations, neuron analysis, intervention, and deployment">
+        <span class="figure-hint" aria-hidden="true">Enlarge</span>
+      </button>
+      <div class="paper-copy">
+        <h3>DeCoPatch: Revealing Causal Latent Subspaces in Vision-Language Models for GUI Grounding</h3>
+        <p class="authors">Yongkang Zhang*, Linjia Kang*, <strong>Zhimin Wang*</strong>, et al.</p>
+        <p class="venue">ECCV 2026 · Accepted [THU-A]</p>
+        <p class="tldr"><strong>TL;DR:</strong> Identifies low-dimensional causal mechanisms in VLMs and applies sparse activation interventions for GUI grounding.</p>
+
+      </div>
+    </article>
+    <article class="paper">
+      <button class="figure-button" data-figure="assets/images/mobilegen-overview.webp" data-caption="Learning with Challenges: Adaptive Difficulty-Aware Data Generation for Mobile GUI Agent Training" aria-label="Enlarge Learning with Challenges: Adaptive Difficulty-Aware Data Generation for Mobile GUI Agent Training figure">
+        <img src="assets/images/mobilegen-overview.webp" width="1400" height="875" loading="lazy" alt="Learning with Challenges framework: capability profiling, difficulty distribution, and difficulty-aware trajectory generation">
+        <span class="figure-hint" aria-hidden="true">Enlarge</span>
+      </button>
+      <div class="paper-copy">
+        <h3><a href="https://arxiv.org/abs/2601.22781" target="_blank" rel="noopener noreferrer">Learning with Challenges: Adaptive Difficulty-Aware Data Generation for Mobile GUI Agent Training</a></h3>
+        <p class="authors">Linjia Kang*, <strong>Zhimin Wang*</strong>, Yongkang Zhang*, et al.</p>
+        <p class="venue">arXiv preprint, 2026 · Under review [CCF-A]</p>
+        <p class="tldr"><strong>TL;DR:</strong> Profiles agent capabilities and generates tasks and trajectories with adaptive structural and semantic difficulty.</p>
+        <p class="paper-links"><a href="https://arxiv.org/abs/2601.22781" target="_blank" rel="noopener noreferrer">Paper</a></p>
+      </div>
+    </article>
+    <article class="paper">
+      <button class="figure-button" data-figure="assets/images/network-overview.webp" data-caption="Large Language Models as Generalist Policies for Network Optimization" aria-label="Enlarge Large Language Models as Generalist Policies for Network Optimization figure">
+        <img src="assets/images/network-overview.webp" width="855" height="395" loading="lazy" alt="Network optimization paper Figure 1 comparing specialist-driven and LLM-based generalist policies">
+        <span class="figure-hint" aria-hidden="true">Enlarge</span>
+      </button>
+      <div class="paper-copy">
+        <h3><a href="https://arxiv.org/abs/2512.11839" target="_blank" rel="noopener noreferrer">Large Language Models as Generalist Policies for Network Optimization</a></h3>
+        <p class="authors">Duo Wu, Linjia Kang, <strong>Zhimin Wang</strong>, et al.</p>
+        <p class="venue">arXiv preprint, 2025 · In submission to Nature Communications</p>
+        <p class="tldr"><strong>TL;DR:</strong> Aligns LLMs to networking tasks and routes simpler control cases to a lightweight policy.</p>
+        <p class="paper-links"><a href="https://arxiv.org/abs/2512.11839" target="_blank" rel="noopener noreferrer">Paper</a></p>
+      </div>
+    </article>
+    <article class="paper">
+      <button class="figure-button" data-figure="assets/images/cobel-framework.webp" data-caption="CoBel-World: Harnessing LLM Reasoning to Build a Collaborative Belief World for Optimizing Embodied Multi-Agent Collaboration" aria-label="Enlarge CoBel-World: Harnessing LLM Reasoning to Build a Collaborative Belief World for Optimizing Embodied Multi-Agent Collaboration figure">
+        <img src="assets/images/cobel-framework.webp" width="1400" height="802" loading="lazy" alt="CoBel-World framework linking observations, symbolic beliefs, collaborative reasoning, and planning">
+        <span class="figure-hint" aria-hidden="true">Enlarge</span>
+      </button>
+      <div class="paper-copy">
+        <h3><a href="https://arxiv.org/abs/2509.21981" target="_blank" rel="noopener noreferrer">CoBel-World: Harnessing LLM Reasoning to Build a Collaborative Belief World for Optimizing Embodied Multi-Agent Collaboration</a></h3>
+        <p class="authors"><strong>Zhimin Wang*</strong>, Duo Wu*, Shaokang He*, et al.</p>
+        <p class="venue">arXiv preprint, 2025 · Under review [CCF-A]</p>
+        <p class="tldr"><strong>TL;DR:</strong> Uses LLM reasoning to model shared beliefs for embodied multi-agent collaboration with less coordination overhead.</p>
+        <p class="paper-links"><a href="https://arxiv.org/abs/2509.21981" target="_blank" rel="noopener noreferrer">Paper</a></p>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section id="demo" class="section demo" aria-labelledby="demo-title">
+    <div class="section-heading"><h2 id="demo-title">Robot Navigation Demo</h2><p>ELF-system · Oct. 2026</p></div>
+    <p class="section-description">Language-guided, multi-stop indoor navigation with a quadruped robot.</p>
+    <div class="video-stage" id="video-stage">
+      <div class="video-fallback"><h3>ELF-system</h3><p>Indoor quadruped navigation · 02:09</p><p>Video available on request.</p></div>
+      <video id="demo-video" controls playsinline preload="none" hidden aria-label="ELF-system indoor quadruped navigation demo" aria-describedby="demo-note"><track id="demo-captions" kind="captions" srclang="en" label="English scene descriptions" default></video>
+      <button class="video-cover" id="play-demo" hidden aria-label="Play robot navigation demo"><img id="demo-poster" width="1600" height="900" alt="Quadruped robot navigating an indoor office space"><span class="play-disc" aria-hidden="true">▶</span><span class="video-cover-caption">Play demo · 02:09</span></button>
+    </div>
+    <div class="chapters" id="demo-chapters" hidden aria-label="Demo chapters"><button data-time="6">00:06 · Greeting</button><button data-time="26.3">00:26 · Office</button><button data-time="52.07">00:52 · Restroom</button><button data-time="95">01:35 · Water station</button></div>
+    <p id="demo-note" class="demo-note">Edited indoor footage with illustrative planning overlays and UI inserts. Some segments are accelerated; this is a demonstration, not a continuous system benchmark.</p>
+    <p class="video-status" id="video-status" role="status">Video available on request.</p>
+  </section>
+
+  <section id="education" class="section" aria-labelledby="education-title">
+    <h2 id="education-title">Education</h2>
+    <div class="record"><p class="record-date">Sep. 2025–present</p><div><h3>Tsinghua University</h3><p>Ph.D. student in Electronic Information</p><p>Advisor: Prof. Zhi Wang · MMLab@SIGS, Agentic and Embodied Large Model Training Group</p></div></div>
+    <div class="record"><p class="record-date">Sep. 2021–Jun. 2025</p><div><h3>Shandong University</h3><p>Bachelor’s degree</p></div></div>
+  </section>
+
+  <section id="experience" class="section" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience</h2>
+    <div class="record"><p class="record-date">Jul.–Aug. 2026</p><div><h3>Seres Group · Research Intern</h3><p>Worked on a robot vision-language navigation system and automated navigation data generation using a high-quality 3D Gaussian dataset.</p></div></div>
+  </section>
+
+  <section id="awards" class="section" aria-labelledby="awards-title">
+    <h2 id="awards-title">Honors &amp; Awards</h2>
+    <ul class="compact-list">
+      <li><strong>National Scholarship for Undergraduates</strong>, 2021, 2022, 2023 — the only recipient in my major for three consecutive years.</li>
+      <li><strong>First Prize, China Undergraduate Mathematical Contest in Modeling</strong> — top 0.5% nationwide.</li>
+      <li><strong>Outstanding Student, Shandong University</strong> — top 3% university-wide.</li>
+      <li><strong>Outstanding Graduate, Shandong University</strong> — top 5% university-wide.</li>
+    </ul>
+  </section>
+
+  <section id="service" class="section" aria-labelledby="service-title">
+    <h2 id="service-title">Academic Work</h2>
+    <p>Teaching assistant for 64100033-200, Fundamentals of Big Data Systems (B), 2025.</p>
+  </section>
+
+  <section id="contact" class="section contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p><a href="mailto:wangzhim25@mails.tsinghua.edu.cn">wangzhim25@mails.tsinghua.edu.cn</a> · <a href="mailto:2391604943@qq.com">2391604943@qq.com</a></p>
+    <p>Information Building, Tsinghua Campus, University Town of Shenzhen, P. R. China</p>
+  </section>
+  <footer><span>© 2026 Zhimin Wang</span><a href="#home">Back to top</a></footer>
+</main>
+<dialog id="figure-dialog" aria-labelledby="figure-caption"><button class="dialog-close" aria-label="Close figure">Close ×</button><img id="expanded-figure" width="1400" height="802" alt="Expanded research figure"><p id="figure-caption"></p></dialog>
+</body>
 </html>
