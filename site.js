@@ -31,41 +31,23 @@ dialog.addEventListener('click', event => {
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   }
 });
-// Private demo media is served only through the loopback preview server.
-const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const video = document.querySelector('#demo-video');
 const cover = document.querySelector('#play-demo');
 const status = document.querySelector('#video-status');
 let requestedTime = 0;
-if (localPreview) {
-  fetch('/local-media/status', { cache: 'no-store' }).then(response => {
-    if (!response.ok) throw new Error('Local media is not configured');
-    return response.json();
-  }).then(media => {
-    if (!media.available) return;
-    document.querySelector('.video-fallback').hidden = true;
-    document.querySelector('#demo-poster').src = '/local-media/elf-poster.webp';
-    video.poster = '/local-media/elf-poster.webp';
-    document.querySelector('#demo-captions').src = '/local-media/elf-captions.vtt';
-    cover.hidden = false;
-    document.querySelector('#demo-chapters').hidden = false;
-    status.textContent = 'Local preview only · publication permission pending.';
-  }).catch(() => { status.textContent = 'Video available on request.'; });
-}
 function startDemo(time = 0) {
-  if (!localPreview) return;
   requestedTime = time;
   if (!video.getAttribute('src')) {
     video.muted = true;
-    video.src = '/local-media/elf-demo.mp4';
+    video.src = 'assets/videos/elf-demo-720p.mp4';
   }
   cover.hidden = true;
   video.hidden = false;
   if (video.readyState >= 1) video.currentTime = time;
-  video.play().catch(() => { status.textContent = 'Use the video controls to start playback.'; });
+  video.play().then(() => { status.textContent = 'Playing the robot navigation demo.'; }).catch(() => { status.textContent = 'Use the video controls to start playback.'; });
 }
 video.addEventListener('loadedmetadata', () => { video.currentTime = requestedTime; });
-video.addEventListener('error', () => { status.textContent = 'Local demo could not load. Check the preview server media configuration.'; });
+video.addEventListener('error', () => { status.textContent = 'Video could not load. Try the direct video link below.'; });
 cover.addEventListener('click', () => startDemo());
 document.querySelectorAll('[data-time]').forEach(button => button.addEventListener('click', () => startDemo(Number(button.dataset.time))));
 if ('IntersectionObserver' in window) {

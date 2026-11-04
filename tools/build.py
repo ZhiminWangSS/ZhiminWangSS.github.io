@@ -50,6 +50,13 @@ def build():
     for match in re.findall(r'url\([\"\']?([^\)\"\']+)', (ROOT / 'styles.css').read_text()):
         if not (ROOT / match).is_file():
             errors.append(f'CSS: missing file {match}')
+    demo_files = ['assets/videos/elf-demo-720p.mp4', 'assets/videos/elf-captions.vtt', 'assets/images/elf-poster.webp']
+    for name in demo_files:
+        if not (ROOT / name).is_file():
+            errors.append(f'Demo: missing file {name}')
+    video = ROOT / demo_files[0]
+    if video.is_file() and video.stat().st_size >= 100_000_000:
+        errors.append('Demo: video exceeds the GitHub 100 MB file limit')
     if errors:
         raise SystemExit('\n'.join(errors))
     # Recreate only this generated directory, never source files.
@@ -64,13 +71,11 @@ def build():
     public_text = '\n'.join(p.read_text() for p in DIST.rglob('*') if p.suffix in {'.html', '.css', '.js', '.svg', '.vtt'})
     for withheld in ['NavForge', 'Mind2Act', 'BeliefNav', 'Ongoing Project', 'directions-title']:
         assert withheld.lower() not in public_text.lower(), f'Unpublished content found: {withheld}'
-    # Private frames and video must never enter a public artifact.
+    # The previously private source directory must stay out of the public artifact.
     assert not (DIST / 'local-media').exists()
-    assert not list(DIST.rglob('*.mp4'))
-    assert not list(DIST.rglob('*.vtt'))
-    assert not list((DIST / 'assets').rglob('*poster*'))
+    assert all((DIST / name).is_file() for name in demo_files)
     files = [p for p in DIST.rglob('*') if p.is_file()]
-    report = {'pages': len(PAGES), 'files': len(files), 'bytes': sum(p.stat().st_size for p in files), 'private_media_included': False, 'local_links': 'passed', 'unpublished_content': 'absent'}
+    report = {'pages': len(PAGES), 'files': len(files), 'bytes': sum(p.stat().st_size for p in files), 'demo_media_included': True, 'private_media_included': False, 'local_links': 'passed', 'unpublished_content': 'absent'}
     print(json.dumps(report, indent=2))
 
 if __name__ == '__main__':

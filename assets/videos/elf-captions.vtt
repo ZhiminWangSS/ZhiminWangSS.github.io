@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00.000 --> 00:03.000
+ELF-system: evolving-lifelong-agentic navigation system.
+
+00:03.000 --> 00:06.000
+Task: arrive on the 17th floor, greet, then visit the office, restroom, and water station.
+
+00:06.000 --> 00:24.300
+Arrival and greeting. An on-site spoken instruction is preserved at normal speed.
+
+00:24.300 --> 00:26.300
+Illustrative interface: initial task planning.
+
+00:26.300 --> 00:50.070
+Navigation to the office. Edited footage; some segments run at 2.2× speed.
+
+00:50.070 --> 00:52.070
+Illustrative interface: office to restroom.
+
+00:52.070 --> 01:33.000
+Navigation to the restroom. Edited footage; some segments run at 2–2.2× speed.
+
+01:33.000 --> 01:35.000
+Illustrative interface: restroom to water station.
+
+01:35.000 --> 02:05.930
+Navigation to the water station. Edited footage; some segments run at 2.2× speed.
+
+02:05.930 --> 02:08.933
+End of demonstration. Planning text and UI inserts are illustrations, not verified system logs.

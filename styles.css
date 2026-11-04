@@ -70,8 +70,6 @@ h1 span { font-size: 25px; font-weight: 500; margin-left: 10px; letter-spacing: 
 .demo { margin-top: 30px; }
 .section-description { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
 .video-stage { position: relative; width: min(100%, 700px); aspect-ratio: 16/9; background: #f1f3f5; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
-.video-fallback { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px; color: var(--muted); text-align: center; font-size: 14px; }
-.video-fallback h3 { font-size: 21px; color: var(--ink); }
 .video-cover { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #151b1b; color: white; }
 .video-cover > img { width: 100%; height: 100%; object-fit: contain; }
 .play-disc { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; padding-left: 3px; background: #122337c9; border: 1px solid #ffffffcc; font-size: 19px; }
@@ -83,6 +81,7 @@ video { position: absolute; inset: 0; width: 100%; height: 100%; background: #15
 .chapters button:hover { border-color: #8ba9c0; color: var(--link); }
 .demo-note { font-size: 13px; color: var(--muted); max-width: 760px; margin-top: 10px; }
 .video-status { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.video-direct-link { font-size: 12px; margin-top: 4px; }
 .record { display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 16px; margin: 13px 0; }
 .record-date { color: var(--muted); font-size: 13px; padding-top: 2px; }
 .record h3 { font-size: 15px; margin-bottom: 2px; }
