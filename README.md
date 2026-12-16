@@ -21,7 +21,7 @@ The homepage links directly to [News](https://zhiminwangss.github.io/#news) on d
 
 The [Blogs](https://zhiminwangss.github.io/#blogs) section presents illustrated links to the articles. [Publications](https://zhiminwangss.github.io/#publication) lists five papers. Each paper has a small square thumbnail container, complete figure shown with `object-fit: contain`, title, authors, venue or submission status, and a short TL;DR. Thumbnails open a full-size dialog. Unpublished projects and their navigation entries are omitted from the public page.
 
-The homepage and articles use a centered 70% column on desktop, capped at 1344px. The Real2Sim article and the separate GitHub Pages projects `twin-as-policy` and `navigation-weight-editing` share `/assets/reader.css`, `/assets/zw.svg`, the fonts and the cover images from this repository. Publish new shared assets here before referring to them from the other projects.
+The homepage and articles use a centered 50% column on desktop, capped at 1344px. The Real2Sim article and the separate GitHub Pages projects `twin-as-policy` and `navigation-weight-editing` share `/assets/reader.css`, `/assets/zw.svg`, the fonts and the cover images from this repository. Publish new shared assets here before referring to them from the other projects.
 
 ## Adding a post
 
