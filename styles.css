@@ -53,7 +53,7 @@ h1, h2 { font-family: var(--serif); font-weight: 480; }
 h2 { font-size: 29px; line-height: 1.15; letter-spacing: -.03em; margin-bottom: 17px; }
 h3 { font-size: 15px; font-weight: 560; }
 [hidden] { display: none !important; }
-.page, .header-inner { width: min(50%, 1344px); margin: auto; }
+.page, .header-inner { width: min(60%, 1344px); margin: auto; }
 .page { container: portfolio / inline-size; }
 .skip-link { position: fixed; top: -60px; left: 16px; z-index: 50; padding: 8px 14px; background: var(--ink); color: var(--page); }
 .skip-link:focus { top: 8px; }
@@ -79,7 +79,7 @@ h3 { font-size: 15px; font-weight: 560; }
 /* Profile */
 .profile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 33%; gap: 4%; padding: clamp(34px, 5cqi, 52px) 0; align-items: center; }
 .section-anchor { position: absolute; top: 0; width: 1px; height: 1px; }
-h1 { font-size: clamp(32px, 6.1cqi, 52px); letter-spacing: -.04em; line-height: 1.12; }
+h1 { font-size: clamp(32px, 3.05vw, 52px); letter-spacing: -.04em; line-height: 1.12; }
 h1 span { display: inline-block; margin-left: 6px; font: 400 .44em/1.2 'Kaiti SC', 'STKaiti', 'Songti SC', serif; color: var(--body); letter-spacing: .06em; vertical-align: .1em; }
 .affiliation { margin: 6px 0 15px; font-size: 14px; letter-spacing: -.012em; font-weight: 460; text-wrap: balance; }
 .affiliation span { margin: 0 .15em; }
@@ -232,6 +232,7 @@ dialog p { font-size: 13px; margin-top: 12px; }
 }
 @media (max-width: 980px) {
   .page, .header-inner { width: min(91%, 680px); }
+  h1 { font-size: 6.1cqi; }
 }
 @media (max-width: 760px) {
   html { scroll-padding-top: 75px; }
