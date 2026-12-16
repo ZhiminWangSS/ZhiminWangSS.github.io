@@ -3,50 +3,147 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zhimin Wang, Ph.D. student at Tsinghua University. Publications in embodied intelligence, vision-language navigation, multi-agent collaboration, and language model agents.">
+  <meta name="description" content="Zhimin Wang, Ph.D. student at Tsinghua University. Research, blog posts and publications on embodied intelligence, vision-language navigation, multi-agent collaboration, and language model agents.">
   <meta name="theme-color" content="#ffffff">
   <title>Zhimin Wang | Tsinghua University</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261104-elf">
-  <script src="site.js?v=20261104-elf" defer></script>
+  <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261216-news">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <script src="site.js?v=20261216-news" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="wordmark" href="#home" aria-label="Zhimin Wang, home">Zhimin Wang</a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <a class="wordmark" href="#home" aria-label="Zhimin Wang, home">
+      <svg viewBox="0 0 76 44" width="65" height="40" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="3.8" d="M7 14Q4 9 21 7Q34 5 33 8C32 12 5 30 4 35C14 31 23 31 31 33M39 8Q30 37 35 34Q43 28 51 12Q45 37 51 32Q62 22 68 5"/>
+          <path stroke-width="2.5" d="M10 22L29 19M12 41Q35 34 62 37"/>
+        </g>
+        <circle cx="69" cy="35.5" r="3.6" fill="var(--accent)"/>
+      </svg>
+    </a>
+    <a class="news-shortcut" href="#news">News</a>
+    <button class="menu-toggle icon-button" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
     <nav id="navigation" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#news">News</a>
+      <a href="#blogs">Blogs</a>
       <a href="#publication">Publications</a>
       <a href="#demo">Demo</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="theme-toggle icon-button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+      <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
   </div>
 </header>
 <main id="main" class="page">
   <section id="home" class="profile" aria-labelledby="profile-title">
     <span id="about" class="section-anchor" aria-hidden="true"></span>
-    <img class="portrait" src="assets/images/portrait.webp" width="700" height="644" alt="Zhimin Wang at his undergraduate graduation" fetchpriority="high">
     <div class="profile-copy">
       <h1 id="profile-title">Zhimin Wang <span lang="zh">王智民</span></h1>
-      <p class="affiliation">Ph.D. student · Electronic Information · Tsinghua University</p>
-      <p>I am advised by <a href="http://zwang.inflexionlab.org/" target="_blank" rel="noopener noreferrer">Prof. Zhi Wang</a> and work with MMLab@SIGS in the Agentic and Embodied Large Model Training Group. I received my bachelor’s degree from Shandong University in 2025.</p>
-      <p id="research">My research focuses on long-horizon decision making for language model agents, including vision-language navigation, multi-agent collaboration, and GUI agents.</p>
-      <div class="profile-links"><a href="mailto:wangzhim25@mails.tsinghua.edu.cn">Email</a><a href="pdf/王智民简历_202609.docx" download="zhiminwang_cv_202609.docx">CV</a></div>
+      <p class="affiliation">Ph.D. Student in Electronic Information <span>·</span> <strong>Tsinghua University</strong></p>
+      <p>I’m advised by <a href="http://zwang.inflexionlab.org/" target="_blank" rel="noopener noreferrer">Prof. Zhi Wang</a> and work with the Agentic and Embodied Large Model Training Group at MMLab@SIGS. I received my bachelor’s degree from Shandong University in 2025.</p>
+      <p id="research">I study long-horizon decision making for language model agents, with a focus on vision-language navigation, multi-agent collaboration, and GUI agents.</p>
+      <div class="profile-links">
+        <a href="mailto:wangzhim25@mails.tsinghua.edu.cn">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 8 6a2 2 0 0 0 2 0l8-6"/></svg>
+          Email
+        </a>
+        <a href="pdf/王智民简历_202609.docx" download="zhiminwang_cv_202609.docx">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 13h8m-8 4h6"/></svg>
+          CV
+        </a>
+        <a href="https://github.com/ZhiminWangSS" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-.95-2.7-.95-.37-.92-.89-1.17-.89-1.17-.72-.49.06-.48.06-.48.8.06 1.22.82 1.22.82.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.67 7.67 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+    <div class="portrait-scene">
+      <svg class="orbit" viewBox="0 0 420 360" fill="none" aria-hidden="true">
+        <circle cx="210" cy="180" r="151" stroke="currentColor" stroke-opacity=".29" stroke-dasharray="3 5"/>
+        <path d="M392 88C396 -20 62 90 24 239" stroke="currentColor" stroke-opacity=".42"/>
+        <circle cx="104" cy="73" r="5.5" fill="currentColor"/>
+        <circle cx="355" cy="222" r="4.5" fill="currentColor"/>
+        <circle cx="120" cy="301" r="3.5" fill="#97adff"/>
+        <path d="M36 121h14m-7-7v14M326 292h12m-6-6v12M286 27h9m-4.5-4.5v9" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+      </svg>
+      <img class="portrait" src="assets/images/portrait.webp" width="700" height="644" alt="Zhimin Wang at his undergraduate graduation" fetchpriority="high">
+      <svg class="orbit" viewBox="0 0 420 360" fill="none" aria-hidden="true">
+        <path id="route" d="M24 239C-5 380 345 268 392 88" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 6"/>
+        <circle cx="24" cy="239" r="10" fill="currentColor" fill-opacity=".16"/>
+        <circle cx="24" cy="239" r="5" fill="currentColor"/>
+        <g class="plane">
+          <path d="M-22 -16L25 0L-22 16L-14 0Z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M-14 0L17 0L-15 5Z" fill="var(--page)"/>
+        </g>
+      </svg>
     </div>
   </section>
 
   <section id="news" class="section news" aria-labelledby="news-title">
-    <h2 id="news-title">News</h2>
-    <ul class="news-list">
-      <li><time datetime="2026-09">Sep. 2026</time><span><a href="https://arxiv.org/pdf/2609.37353" target="_blank" rel="noopener noreferrer">SeekVLN</a> is available on arXiv. <a href="https://zhiminwangss.github.io/seekvln-project/" target="_blank" rel="noopener noreferrer">Project page</a>.</span></li>
-      <li><time datetime="2026">2026</time><span>DeCoPatch was accepted to ECCV 2026.</span></li>
-      <li><time datetime="2026-01">Jan. 2026</time><span><a href="https://arxiv.org/abs/2601.22781" target="_blank" rel="noopener noreferrer">Learning with Challenges</a> is available on arXiv.</span></li>
-      <li><time datetime="2025-12">Dec. 2025</time><span><a href="https://arxiv.org/abs/2512.11839" target="_blank" rel="noopener noreferrer">Generalist Policies for Network Optimization</a> is available on arXiv.</span></li>
-      <li><time datetime="2025-09">Sep. 2025</time><span><a href="https://arxiv.org/abs/2509.21981" target="_blank" rel="noopener noreferrer">CoBel-World</a> is available on arXiv.</span></li>
+    <div class="section-heading">
+      <h2 id="news-title">News</h2>
+      <div class="news-filters" role="group" aria-label="Filter news" hidden>
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="blog" aria-pressed="false">Blogs</button>
+        <button data-filter="publication" aria-pressed="false">Publications</button>
+      </div>
+    </div>
+    <ul class="news-list" id="news-list">
+      <li data-news="blog"><time datetime="2026-12-15">Dec 15, 2026</time><span class="news-type">Blog</span><span><a href="blogs/real2sim-first-class-embodied-agi/" hreflang="zh">Real2Sim is the First Class to Embodied AGI</a></span></li>
+      <li data-news="blog"><time datetime="2026-12-15">Dec 15, 2026</time><span class="news-type">Blog</span><span><a href="https://zhiminwangss.github.io/twin-as-policy/">Twin as Policy: Coding-Based Real2Sim2Real Navigation</a></span></li>
+      <li data-news="blog"><time datetime="2026-11-06">Nov 6, 2026</time><span class="news-type">Blog</span><span><a href="https://zhiminwangss.github.io/navigation-weight-editing/">Navigation Weight Editing — A NaVILA Experiment</a></span></li>
+      <li data-news="publication"><time datetime="2026-09">Sep 2026</time><span class="news-type">Publication</span><span><a href="https://arxiv.org/pdf/2609.37353" target="_blank" rel="noopener noreferrer">SeekVLN</a> is available on arXiv. <a href="https://zhiminwangss.github.io/seekvln-project/" target="_blank" rel="noopener noreferrer">Project page</a>.</span></li>
+      <li data-news="publication"><time datetime="2026">2026</time><span class="news-type">Publication</span><span><a href="#decopatch">DeCoPatch</a> was accepted to ECCV 2026.</span></li>
+      <li data-news="publication"><time datetime="2026-01">Jan 2026</time><span class="news-type">Publication</span><span><a href="https://arxiv.org/abs/2601.22781" target="_blank" rel="noopener noreferrer">Learning with Challenges</a> is available on arXiv.</span></li>
+      <li data-news="publication"><time datetime="2025-12">Dec 2025</time><span class="news-type">Publication</span><span><a href="https://arxiv.org/abs/2512.11839" target="_blank" rel="noopener noreferrer">Generalist Policies for Network Optimization</a> is available on arXiv.</span></li>
+      <li data-news="publication"><time datetime="2025-09">Sep 2025</time><span class="news-type">Publication</span><span><a href="https://arxiv.org/abs/2509.21981" target="_blank" rel="noopener noreferrer">CoBel-World</a> is available on arXiv.</span></li>
     </ul>
+    <button class="news-more" aria-expanded="false" aria-controls="news-list" hidden></button>
+  </section>
+
+  <section id="blogs" class="section" aria-labelledby="blogs-title">
+    <h2 id="blogs-title">Blogs</h2>
+    <div class="posts">
+      <a class="post" href="blogs/real2sim-first-class-embodied-agi/" hreflang="zh">
+        <img src="assets/images/real2sim.webp" alt="Mountain landscape turning into a simulated terrain mesh" width="864" height="369">
+        <div class="post-copy">
+          <div class="post-meta"><span>Embodied AI</span><time datetime="2026-12-15">Dec 15, 2026</time></div>
+          <h3>Real2Sim is the First Class to Embodied AGI</h3>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+        </div>
+      </a>
+      <a class="post" href="https://zhiminwangss.github.io/twin-as-policy/">
+        <img src="assets/images/twin-as-policy.webp" alt="Quadruped robot following a route through a campus" width="864" height="360">
+        <div class="post-copy">
+          <div class="post-meta"><span>Robotics</span><time datetime="2026-12-15">Dec 15, 2026</time></div>
+          <h3>Twin as Policy: Coding-Based Real2Sim2Real Navigation</h3>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+        </div>
+      </a>
+      <a class="post" href="https://zhiminwangss.github.io/navigation-weight-editing/">
+        <img src="assets/images/weight-editing.webp" alt="A highlighted connection through layers of a neural network" width="864" height="360">
+        <div class="post-copy">
+          <div class="post-meta"><span>Navigation</span><time datetime="2026-11-06">Nov 6, 2026</time></div>
+          <h3>Navigation Weight Editing — A NaVILA Experiment</h3>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+        </div>
+      </a>
+    </div>
   </section>
 
   <section id="publication" class="section" aria-labelledby="publication-title">
@@ -65,7 +162,7 @@
         <p class="paper-links"><a href="https://arxiv.org/pdf/2609.37353" target="_blank" rel="noopener noreferrer">Paper</a> <a href="https://zhiminwangss.github.io/seekvln-project/" target="_blank" rel="noopener noreferrer">Project</a></p>
       </div>
     </article>
-    <article class="paper">
+    <article class="paper" id="decopatch">
       <button class="figure-button" data-figure="assets/images/decopatch-overview.webp" data-caption="DeCoPatch: Revealing Causal Latent Subspaces in Vision-Language Models for GUI Grounding" aria-label="Enlarge DeCoPatch: Revealing Causal Latent Subspaces in Vision-Language Models for GUI Grounding figure">
         <img src="assets/images/decopatch-overview.webp" width="1400" height="516" loading="lazy" alt="DeCoPatch overview: observations, neuron analysis, intervention, and deployment">
         <span class="figure-hint" aria-hidden="true">Enlarge</span>
@@ -127,10 +224,17 @@
       <video id="demo-video" controls playsinline preload="none" poster="assets/images/elf-poster.webp" hidden aria-label="ELF-system indoor quadruped navigation demo" aria-describedby="demo-note"><track src="assets/videos/elf-captions.vtt" kind="captions" srclang="en" label="English scene descriptions" default></video>
       <button class="video-cover" id="play-demo" aria-label="Play robot navigation demo"><img id="demo-poster" src="assets/images/elf-poster.webp" width="1600" height="900" alt="Quadruped robot navigating an indoor office space"><span class="play-disc" aria-hidden="true">▶</span><span class="video-cover-caption">Play demo · 02:09</span></button>
     </div>
-    <div class="chapters" id="demo-chapters" aria-label="Demo chapters"><button data-time="6">00:06 · Greeting</button><button data-time="26.3">00:26 · Office</button><button data-time="52.07">00:52 · Restroom</button><button data-time="95">01:35 · Water station</button></div>
-    <p id="demo-note" class="demo-note">Edited indoor footage with illustrative planning overlays and UI inserts. Some segments are accelerated; this is a demonstration, not a continuous system benchmark.</p>
-    <p class="video-status" id="video-status" role="status">Click the image to play the demo.</p>
-    <p class="video-direct-link"><a href="assets/videos/elf-demo-720p.mp4">Open video directly</a></p>
+    <div class="demo-details">
+      <div class="chapters" id="demo-chapters" role="group" aria-label="Demo chapters">
+        <button data-time="6"><span>00:06</span> Greeting</button>
+        <button data-time="26.3"><span>00:26</span> Office</button>
+        <button data-time="52.07"><span>00:52</span> Restroom</button>
+        <button data-time="95"><span>01:35</span> Water station</button>
+      </div>
+      <p id="demo-note" class="demo-note">Edited indoor footage with illustrative planning overlays and UI inserts. Some segments are accelerated. This demo does not show a continuous system benchmark.</p>
+      <p class="video-status" id="video-status" role="status"></p>
+      <p class="video-direct-link"><a href="assets/videos/elf-demo-720p.mp4">Open video directly</a></p>
+    </div>
   </section>
 
   <section id="education" class="section" aria-labelledby="education-title">

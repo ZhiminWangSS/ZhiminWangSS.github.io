@@ -18,6 +18,10 @@ def main():
     poster = ROOT / 'local-media/elf-poster.webp'
     captions = ROOT / 'local-media/elf-captions.vtt'
     available = bool(video and video.is_file() and poster.is_file())
+    public_video = 'assets/videos/elf-demo-720p.mp4'
+    media = {'/' + public_video: ROOT / 'dist' / public_video}
+    if available:
+        media.update({'/local-media/elf-demo.mp4': video, '/local-media/elf-poster.webp': poster, '/local-media/elf-captions.vtt': captions})
 
     class Handler(SimpleHTTPRequestHandler):
         def list_directory(self, path):
@@ -42,10 +46,9 @@ def main():
                 if not head:
                     self.wfile.write(data)
                 return
-            private = {'/local-media/elf-demo.mp4': video, '/local-media/elf-poster.webp': poster, '/local-media/elf-captions.vtt': captions}
-            if path.startswith('/local-media/'):
-                target = private.get(path)
-                if not available or target is None or not target.is_file():
+            if path in media or path.startswith('/local-media/'):
+                target = media.get(path)
+                if target is None or not target.is_file():
                     self.send_error(404)
                     return
                 size = target.stat().st_size

@@ -1,6 +1,6 @@
 # Zhimin Wang · Research portfolio
 
-The existing GitHub Pages homepage, redesigned locally in October 2026 and revised to a compact academic layout following user feedback. Plain HTML, CSS, and JavaScript; self-hosted fonts; no package installation or network dependency required.
+The GitHub Pages homepage uses plain HTML, CSS, JavaScript and self-hosted fonts. Building it requires only Python 3.
 
 ## Build and preview
 
@@ -9,7 +9,7 @@ python3 tools/build.py
 python3 tools/preview.py --port 4173
 ```
 
-Open http://127.0.0.1:4173. The build validates local files, anchors, image metadata, and duplicate IDs, then writes a clean `dist/`. It includes the three existing page routes and CV files. The preview binds to loopback only and disables directory listings.
+Open http://127.0.0.1:4173. The build validates local files, anchors, image metadata, and duplicate IDs, then writes a clean `dist/`. It includes the homepage, the two legacy routes, the contents of `blogs/` and the CV files. Directory links resolve to `index.html` and the preview supports video seeking with HTTP range requests. The preview binds to loopback only and disables directory listings.
 
 The robot navigation demo is served from `assets/videos/elf-demo-720p.mp4`, with a poster in `assets/images/` and scene descriptions in `assets/videos/`. The video loads when a visitor clicks Play or a chapter, uses native controls, begins muted, and has no autoplay. The original `local-media/` copies remain Git-ignored and excluded from the static build and Jekyll.
 
@@ -17,15 +17,24 @@ GitHub Pages builds the existing `main` branch at `/` using Jekyll. Internal sou
 
 ## Presentation
 
-A compact profile and news list lead into five consistent paper blocks. Each paper has a small square thumbnail container, complete figure shown with `object-fit: contain`, title, authors, venue or submission status, and a short TL;DR. Thumbnails open a full-size dialog. Unpublished projects and their navigation entries are omitted from the public page.
+The homepage links directly to [News](https://zhiminwangss.github.io/#news) on desktop and mobile. The feed shows the five latest updates. Visitors can expand older entries or filter by Blogs and Publications. These filters only affect News. All entries are ordinary HTML links and remain available without JavaScript. The portrait animation and smooth scrolling respect reduced motion preferences. The theme switch stores the selected mode locally in the browser.
+
+The [Blogs](https://zhiminwangss.github.io/#blogs) section presents illustrated links to the articles. [Publications](https://zhiminwangss.github.io/#publication) lists five papers. Each paper has a small square thumbnail container, complete figure shown with `object-fit: contain`, title, authors, venue or submission status, and a short TL;DR. Thumbnails open a full-size dialog. Unpublished projects and their navigation entries are omitted from the public page.
+
+## Adding a post
+
+1. Add a local article under `blogs/<slug>/index.html` or use the full published URL for another GitHub Pages project.
+2. In `index.html`, copy an existing `a.post` inside `#blogs` and update its link, language, date, title and cover. Keep entries in reverse chronological order. The list is curated manually.
+3. Copy a `li[data-news="blog"]` in `#news-list` and set the same link, title and date. Insert it in chronological order, newest first.
+4. Use a wide WebP cover with the main subject near the center so it stays visible on mobile. Rebuild and open the link in the preview.
 
 ## Editing
 
-- `index.html`: factual profile, five publication rows, playable demo module, and contact details.
-- `styles.css`: compact academic layout, responsive square paper thumbnails, focus indicators, reduced motion and print styles.
-- `site.js`: mobile menu, native figure dialog, section highlighting, lazy demo loading and chapter selection.
-- `assets/images/`: compressed, source-derived portrait and paper figures.
-- `assets/fonts/`: self-hosted font files and their OFL licenses; the page uses DM Sans.
+- `index.html`: profile, blog links, research news, five publication rows, playable demo module, and contact details.
+- `styles.css`: responsive layout, portrait flight path, light and dark colors, focus indicators, reduced motion and print styles.
+- `site.js`: navigation, theme switch, news filters, native figure dialog, lazy demo loading and synchronized chapter highlighting.
+- `assets/images/`: compressed portrait and paper figures, plus AI-generated editorial illustrations for the three blog links.
+- `assets/fonts/`: self-hosted font files and their OFL licenses; the homepage uses Newsreader and DM Sans.
 - `assets/videos/elf-demo-720p.mp4`: public 720p demo, approximately 28 MB, with a WebP poster and English scene descriptions.
 - `awards.html`, `zhIndex.html`: retained entry routes, directing visitors to the relevant homepage sections. The former awards page contained another person’s template material and missing assets; its content is replaced with the honors verified in the original homepage.
 

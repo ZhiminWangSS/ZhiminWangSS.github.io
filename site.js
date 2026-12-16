@@ -1,6 +1,7 @@
 'use strict';
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
+menuButton.hidden = false;
 function closeMenu() {
   menuButton.setAttribute('aria-expanded', 'false');
   navigation.classList.remove('is-open');
@@ -10,10 +11,56 @@ menuButton.addEventListener('click', () => {
   menuButton.setAttribute('aria-expanded', String(open));
   navigation.classList.toggle('is-open', open);
 });
-navigation.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
+document.addEventListener('click', event => {
+  if (!event.target.closest('.menu-toggle, .theme-toggle')) closeMenu();
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && navigation.classList.contains('is-open')) { closeMenu(); menuButton.focus(); }
 });
+
+const themeButton = document.querySelector('.theme-toggle');
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  themeButton.setAttribute('aria-pressed', String(dark));
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#101622' : '#ffffff';
+}
+setTheme(document.documentElement.dataset.theme === 'dark');
+themeButton.hidden = false;
+themeButton.addEventListener('click', () => {
+  setTheme(themeButton.getAttribute('aria-pressed') !== 'true');
+  try { localStorage.setItem('theme', document.documentElement.dataset.theme); } catch {}
+});
+
+const filters = document.querySelector('.news-filters');
+const updates = document.querySelectorAll('#news-list li');
+const moreNews = document.querySelector('.news-more');
+const previewLimit = 5;
+function showNews(filter, expanded = false) {
+  let count = 0;
+  updates.forEach(item => {
+    const matches = filter === 'all' || item.dataset.news === filter;
+    if (matches) count++;
+    item.hidden = !matches || (!expanded && count > previewLimit);
+  });
+  moreNews.hidden = count <= previewLimit;
+  moreNews.setAttribute('aria-expanded', String(expanded));
+  moreNews.textContent = expanded ? 'Show less' : `Show all ${count} updates`;
+}
+filters.hidden = false;
+showNews('all');
+filters.addEventListener('click', event => {
+  const selected = event.target.closest('[data-filter]');
+  if (!selected) return;
+  filters.querySelectorAll('button').forEach(button => {
+    button.setAttribute('aria-pressed', String(button === selected));
+  });
+  showNews(selected.dataset.filter);
+});
+moreNews.addEventListener('click', () => {
+  const selected = filters.querySelector('[aria-pressed="true"]');
+  showNews(selected.dataset.filter, moreNews.getAttribute('aria-expanded') !== 'true');
+});
+
 const dialog = document.querySelector('#figure-dialog');
 document.querySelectorAll('[data-figure]').forEach(button => {
   button.addEventListener('click', () => {
@@ -44,22 +91,45 @@ function startDemo(time = 0) {
   cover.hidden = true;
   video.hidden = false;
   if (video.readyState >= 1) video.currentTime = time;
-  video.play().then(() => { status.textContent = 'Playing the robot navigation demo.'; }).catch(() => { status.textContent = 'Use the video controls to start playback.'; });
+  video.play().catch(() => {
+    if (!video.error) status.textContent = 'Use the video controls to start playback.';
+  });
 }
 video.addEventListener('loadedmetadata', () => { video.currentTime = requestedTime; });
+video.addEventListener('playing', () => { status.textContent = ''; });
 video.addEventListener('error', () => { status.textContent = 'Video could not load. Try the direct video link below.'; });
 cover.addEventListener('click', () => startDemo());
-document.querySelectorAll('[data-time]').forEach(button => button.addEventListener('click', () => startDemo(Number(button.dataset.time))));
-if ('IntersectionObserver' in window) {
-  const links = [...navigation.querySelectorAll('a')];
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      links.forEach(link => {
-        if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    });
-  }, { rootMargin: '-15% 0px -50% 0px' });
-  links.forEach(link => { const section = document.querySelector(link.hash); if (section) observer.observe(section); });
+const chapters = [...document.querySelectorAll('[data-time]')];
+chapters.forEach(button => button.addEventListener('click', () => startDemo(Number(button.dataset.time))));
+video.addEventListener('timeupdate', () => {
+  const active = chapters.findLast(button => video.currentTime >= Number(button.dataset.time));
+  chapters.forEach(button => {
+    if (active === button) button.setAttribute('aria-current', 'time');
+    else button.removeAttribute('aria-current');
+  });
+});
+
+// On tall screens several links can lead to the same bottom scroll position.
+const sections = Array.from(navigation.querySelectorAll('a'), link => ({
+  link, section: document.querySelector(link.hash)
+}));
+let currentLink;
+function highlightSection() {
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  let active = sections[0].link;
+  for (const {link, section} of sections) {
+    const top = section.getBoundingClientRect().top;
+    if (!atEnd && top > 110) break;
+    active = link;
+    if (atEnd && link.hash === location.hash && top >= 74) break;
+  }
+  if (active === currentLink) return;
+  currentLink?.removeAttribute('aria-current');
+  active.setAttribute('aria-current', 'location');
+  currentLink = active;
 }
+window.addEventListener('scroll', highlightSection, { passive: true });
+window.addEventListener('hashchange', highlightSection);
+window.addEventListener('resize', highlightSection);
+window.addEventListener('load', highlightSection);
+highlightSection();
