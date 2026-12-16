@@ -53,7 +53,7 @@ h1, h2 { font-family: var(--serif); font-weight: 560; }
 h2 { font-size: 36px; line-height: 1.1; letter-spacing: -.035em; margin-bottom: 20px; }
 h3 { font-size: 17px; font-weight: 600; }
 [hidden] { display: none !important; }
-.page, .header-inner { width: min(1080px, 88%); margin: auto; }
+.page, .header-inner { width: min(70%, 1344px); margin: auto; }
 .skip-link { position: fixed; top: -60px; left: 16px; z-index: 50; padding: 8px 14px; background: var(--ink); color: var(--page); }
 .skip-link:focus { top: 8px; }
 .icon { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
@@ -82,7 +82,7 @@ h1 span { display: inline-block; margin-left: 9px; font: 500 .46em/1.2 'Kaiti SC
 .affiliation { margin: 5px 0 18px; font-size: 17px; letter-spacing: -.015em; font-weight: 500; }
 .affiliation span { margin: 0 .15em; }
 .affiliation strong { color: var(--link); font-weight: 600; }
-.profile-copy > p:not(.affiliation) { margin-top: 12px; text-wrap: pretty; }
+.profile-copy > p:not(.affiliation) { max-width: 76ch; margin-top: 12px; text-wrap: pretty; }
 .profile-copy > p a { font-weight: 550; }
 .profile-links { display: flex; gap: 12px; margin-top: 24px; font-size: 14px; font-weight: 600; }
 .profile-links a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 17px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); transition: transform .2s, border-color .2s; }
@@ -196,18 +196,17 @@ dialog p { font-size: 13px; margin-top: 12px; }
   .profile { padding: clamp(24px, 10vh - 52px, 32px) 0; }
   .news { padding-top: 24px; }
   .news .section-heading { margin-bottom: 14px; }
-  .post img { height: min(12vw, 16vh); min-height: 110px; }
+  .post img { max-height: max(110px, 16vh); }
   .post-copy { padding-block: 13px 15px; }
   .post .icon { top: 14px; }
 }
-@media (max-width: 1140px) {
-  .page, .header-inner { width: 91%; }
+@media (max-width: 1380px) {
   .profile { gap: 3%; }
   .affiliation { font-size: 16px; }
   .posts { gap: 16px; }
   .post h3 { font-size: 17px; }
 }
-@media (max-width: 980px) {
+@media (max-width: 1250px) {
   .demo { display: block; }
   .chapters { grid-template-columns: repeat(4, 1fr); margin-top: 10px; }
   .chapters button { font-size: 13px; gap: 8px; justify-content: center; padding: 8px 4px; }
@@ -217,7 +216,7 @@ dialog p { font-size: 13px; margin-top: 12px; }
   .site-header nav { font-size: 14px; gap: 16px; }
   .theme-toggle::before { left: -10px; }
   .theme-toggle { margin-left: 5px; }
-  h1 { font-size: 5.4vw; }
+  h1 { font-size: 4.4vw; }
   .affiliation { font-size: 15px; margin-bottom: 12px; }
   .profile-links { margin-top: 18px; }
   .profile-links a { padding: 7px 15px; }
@@ -226,6 +225,10 @@ dialog p { font-size: 13px; margin-top: 12px; }
   .post .icon { top: 15px; right: 12px; }
   .post h3 { font-size: 16px; }
   .post img { aspect-ratio: 2.1; }
+}
+@media (max-width: 980px) {
+  .page, .header-inner { width: 91%; }
+  h1 { font-size: 5.4vw; }
 }
 @media (max-width: 760px) {
   html { scroll-padding-top: 75px; }

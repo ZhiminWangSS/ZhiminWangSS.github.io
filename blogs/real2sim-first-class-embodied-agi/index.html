@@ -7,51 +7,16 @@
   <meta name="description" content="从 LLM 的路径回看具身智能：SFT 与几何重建已起步，真正卡住大规模 RL 后训练的，是 Real2Sim。" />
   <link rel="canonical" href="https://zhiminwangss.github.io/blogs/real2sim-first-class-embodied-agi/" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
-
   <style>
     :root {
-      --bg: #FFFFFF;
-      --subtle: #F7F7F5;
-      --ink: #18181B;
-      --ink-2: #3F3F46;
-      --ink-3: #71717A;
-      --rule: #E4E4E7;
-      --accent: #1D4ED8;
-      --accent-soft: #EFF6FF;
-      --warn: #B45309;
-      --warn-soft: #FFFBEB;
-
-      --font-serif: "Newsreader", "Noto Serif SC", Georgia, "Songti SC", serif;
-      --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --subtle: #f2f6fd;
+      --ink-3: #606e83;
+      --rule: #e0e6ef;
+      --accent-soft: #eff6ff;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink-2);
-      font-family: var(--font-sans);
-      font-size: 16.5px;
-      line-height: 1.85;
-    }
-
-    ::selection {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
+    * { box-sizing: border-box; }
     .progress {
       position: fixed;
       inset: 0 0 auto 0;
@@ -63,57 +28,8 @@
       display: block;
       height: 100%;
       width: 0%;
-      background: var(--ink);
+      background: var(--accent);
       transition: width 0.08s linear;
-    }
-
-    .page {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 68px 24px 96px;
-    }
-
-    /* Header */
-    header.post-head {
-      margin-bottom: 44px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .post-meta {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--ink-3);
-      margin-bottom: 14px;
-      letter-spacing: 0.01em;
-    }
-
-    .post-meta a {
-      color: var(--ink-3);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-    }
-    .post-meta a:hover {
-      color: var(--ink);
-      border-bottom-color: var(--ink-3);
-    }
-
-    h1 {
-      margin: 0 0 14px;
-      font-family: var(--font-serif);
-      font-size: clamp(30px, 4.8vw, 42px);
-      font-weight: 600;
-      line-height: 1.16;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      text-wrap: balance;
-    }
-
-    .standfirst {
-      margin: 0;
-      font-size: 17px;
-      line-height: 1.65;
-      color: var(--ink-3);
     }
 
     /* Body */
@@ -224,35 +140,42 @@
       margin: 0;
     }
 
-    footer {
-      margin-top: 48px;
-      font-size: 12.5px;
-      color: var(--ink-3);
-      font-family: var(--font-mono);
-    }
-
-    @media (max-width: 600px) {
-      .page {
-        padding: 44px 18px 72px;
-      }
-      body {
-        font-size: 16px;
-      }
-    }
   </style>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/reader.css?v=20261216">
 </head>
-<body>
+<body class="reader" id="top">
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <header class="reading-bar">
+    <div class="reading-column">
+      <a class="reading-brand" href="/" aria-label="Zhimin Wang, home">
+        <img src="/assets/zw.svg" width="56" height="34" alt="ZW">
+        <span>Zhimin Wang</span>
+      </a>
+      <a class="reading-back" href="/#blogs">← All blogs</a>
+    </div>
+  </header>
 
-  <main class="page">
-    <header class="post-head">
-      <div class="post-meta"><a href="https://zhiminwangss.github.io/">Zhimin Wang</a> · 2026-12-15 · Embodied AI / Real2Sim</div>
-      <h1>Real2Sim is the First Class to Embodied AGI</h1>
-      <p class="standfirst">从 LLM 的路径回看具身智能：当 SFT 与几何重建逐渐成型，真正卡住大规模 RL 后训练的，是 Real2Sim。</p>
+  <main class="reading-column">
+    <header class="reading-intro">
+      <div class="reading-heading">
+        <div>
+          <div class="reading-meta"><span>Embodied AI</span><time datetime="2026-12-15">Dec 15, 2026</time></div>
+          <h1>Real2Sim is the First Class to Embodied AGI</h1>
+        </div>
+        <img src="/assets/images/real2sim.webp" alt="Embodied AI illustration" width="864" height="369">
+      </div>
+      <p class="reading-lead">从 LLM 的路径回看具身智能：当 SFT 与几何重建逐渐成型，真正卡住大规模 RL 后训练的，是 Real2Sim。</p>
+      <nav class="reading-nav" aria-label="文章目录">
+        <a href="#foundations">基础条件</a>
+        <a href="#bottleneck">Real2Sim 瓶颈</a>
+        <a href="#physics">物理先验</a>
+        <a href="#references">参考文献</a>
+      </nav>
     </header>
 
     <article>
-      <h2>基础模型智能的三个必要条件</h2>
+      <h2 id="foundations">基础模型智能的三个必要条件</h2>
       <p>
         LLM 时代的路径已经证明了一件事：至今为止，基础模型能取得真正的智能，离不开三个必要要素——<strong>一定量级的高质量 SFT 数据</strong>、<strong>可被 verify 的 sandbox</strong>，以及<strong>算力</strong>。
       </p>
@@ -266,7 +189,7 @@
         <cite>— 季康烨（Kangye Ji）, <a href="https://ky-ji.github.io/blogs/physical-agi-roadmap/?lang=zh" target="_blank" rel="noopener">physical-agi-roadmap</a></cite>
       </blockquote>
 
-      <h2>从 GPT-6 Astra 开始，瓶颈转向了 Real2Sim</h2>
+      <h2 id="bottleneck">从 GPT-6 Astra 开始，瓶颈转向了 Real2Sim</h2>
       <p>
         放到具身智能里看，这三个要素的成熟进度是不一样的。从 <strong>GPT-6 Astra</strong> 开始，我们已经能看到 SFT 数据初具规模，模型的 <code>pass@k</code> 能力也初步显现出 Embodied AGI 的效果——也就是说，很多任务其实已经落在模型的先验分布之内了。
       </p>
@@ -322,7 +245,7 @@
         <figcaption>当前具身路线卡在中间一步：几何与外观已由海量 RGB 数据跑通，但可验证的物理 Sandbox 仍等待隐式动力学参数的 Real2Sim 补齐。</figcaption>
       </figure>
 
-      <h2>6.3 Astra 之后：从 RGB 几何到隐式物理先验</h2>
+      <h2 id="physics">6.3 Astra 之后：从 RGB 几何到隐式物理先验</h2>
       <p>
         <strong>GPT-6.3 Astra</strong> 已经展现出了非常强的几何、外观和空间重建能力。这背后的逻辑其实很清楚：互联网上积累了海量的 RGB 图像和视频数据，足够大规模的视觉训练，自然让模型涌现出了很强的 3D 理解能力。
       </p>
@@ -346,15 +269,18 @@
       </p>
     </article>
 
-    <section class="refs" aria-label="参考文献">
+    <section id="references" class="refs" aria-label="参考文献">
       <h2>Reference</h2>
       <p>
         [1] Kangye Ji (季康烨). <a href="https://ky-ji.github.io/blogs/physical-agi-roadmap/?lang=zh" target="_blank" rel="noopener">A Verifiable-Sandbox View of Physical AGI（从可验证 Sandbox 看 Physical AGI）</a>, Dec 2026.
       </p>
     </section>
 
-    <footer>Real2Sim is the First Class to Embodied AGI</footer>
   </main>
+  <footer class="reading-column reading-end">
+    <a class="reading-back" href="/#blogs">← All blogs</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 
   <script>
     (function () {
