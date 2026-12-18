@@ -150,12 +150,13 @@ h1 span { display: inline-block; margin-left: 6px; font: 400 .44em/1.2 'Kaiti SC
 
 /* Research and background */
 .paper-list { display: grid; }
-.paper { display: grid; grid-template-columns: 122px minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); }
-.figure-button { position: relative; width: 100%; aspect-ratio: 1; padding: 7px; border: 1px solid var(--line); border-radius: 5px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.figure-button:hover { border-color: #8ba9c0; box-shadow: var(--shadow); }
+.paper { display: grid; grid-template-columns: clamp(152px, 25%, 270px) minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); }
+.figure-button { position: relative; width: 100%; aspect-ratio: 3 / 2; padding: 5px; border: 1px solid var(--line); border-radius: 9px; background: #fff; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); box-shadow: 0 3px 9px #14284b17; transition: box-shadow .2s, border-color .2s; }
+.figure-button:hover { border-color: #8ba9c0; box-shadow: 0 5px 15px #14284b24; }
 .figure-button img { width: 100%; height: 100%; object-fit: contain; }
+.venue-badge { position: absolute; top: -9px; left: -5px; z-index: 1; padding: 3px 11px; border-radius: 4px; background: #082f70; color: #fff; box-shadow: 0 2px 6px #09295c33; font-size: 11px; font-weight: 700; letter-spacing: .035em; line-height: 1.4; }
 .figure-hint { position: absolute; right: 4px; bottom: 2px; font-size: 10px; line-height: 1.6; color: #627386; background: #fffffff0; padding: 0 3px; }
-.paper h3 { font-size: 15px; letter-spacing: -.01em; line-height: 1.45; font-weight: 570; }
+.paper h3 { text-wrap: balance; font-size: 15px; letter-spacing: -.01em; line-height: 1.45; font-weight: 570; }
 .paper h3 a { color: var(--link); }
 .authors { font-size: 12.5px; line-height: 1.6; margin-top: 5px; color: var(--muted); }
 .authors strong { color: var(--ink); font-weight: 650; }
@@ -208,7 +209,7 @@ dialog p { font-size: 13px; margin-top: 12px; }
   .post h3 { font-size: 14px; }
   .post .icon { display: none; }
   .post-meta { font-size: 11px; }
-  .paper { grid-template-columns: 102px minmax(0, 1fr); gap: 16px; }
+  .paper { grid-template-columns: 25% minmax(0, 1fr); gap: 16px; }
   .news-list li { grid-template-columns: 76px 73px 1fr; gap: 9px; }
   .news-list time { font-size: 12px; }
   .record { grid-template-columns: 126px minmax(0, 1fr); }
@@ -280,7 +281,7 @@ dialog p { font-size: 13px; margin-top: 12px; }
   .news .section-heading { margin-bottom: 5px; }
   #blogs { margin-top: 24px; }
   .news-list time { font-size: 13px; }
-  .paper { grid-template-columns: 120px minmax(0, 1fr); gap: 17px; padding: 16px 0; }
+  .paper { grid-template-columns: 26% minmax(0, 1fr); gap: 17px; padding: 16px 0; }
   .paper h3 { font-size: 15px; }
   .record { grid-template-columns: 132px minmax(0, 1fr); }
 }
@@ -289,8 +290,8 @@ dialog p { font-size: 13px; margin-top: 12px; }
   .profile-links a { padding: 8px 14px; }
   .post { grid-template-columns: 31% 1fr; }
   .post h3 { font-size: 14px; }
-  .paper { grid-template-columns: 86px minmax(0, 1fr); gap: 13px; padding: 14px 0; }
-  .figure-button { padding: 4px; }
+  .paper { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 22px 0 18px; }
+  .figure-button { aspect-ratio: 2 / 1; }
   .figure-hint { font-size: 9px; }
   .paper h3 { font-size: 14px; line-height: 1.5; }
   .authors, .venue, .tldr { font-size: 12px; }
