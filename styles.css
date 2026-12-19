@@ -90,7 +90,11 @@ h1 span { display: inline-block; margin-left: 6px; font: 400 .44em/1.2 'Kaiti SC
 [data-theme="dark"] .lab-logo img { background: white; border-radius: 4px; padding: 2px 4px; }
 .lab-logo:hover { opacity: .8; }
 .douyin { position: relative; display: inline-block; }
-.douyin a { display: inline-block; }
+.douyin a, .paper-links a { display: inline-flex; align-items: center; gap: 5px; vertical-align: baseline; }
+.link-logo, .paper-links .icon { width: 1.1em; height: 1.1em; object-fit: contain; }
+.link-logo[src$="huggingface.svg"] { width: 1.35em; height: 1.35em; }
+.link-logo[src$="arxiv.svg"] { filter: brightness(0) saturate(100%) invert(21%) sepia(50%) saturate(2700%) hue-rotate(321deg); }
+[data-theme="dark"] .link-logo:not([src$="huggingface.svg"]) { filter: brightness(0) invert(1); }
 .creator { line-height: 1.55; }
 .douyin button { display: inline-grid; place-items: center; vertical-align: middle; width: 32px; height: 32px; padding: 0; border: 0; color: var(--link); background: none; border-radius: 5px; }
 .douyin button:hover, .douyin button:focus-visible { background: var(--surface); }
