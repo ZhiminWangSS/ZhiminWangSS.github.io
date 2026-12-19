@@ -61,6 +61,55 @@ moreNews.addEventListener('click', () => {
   showNews(selected.dataset.filter, moreNews.getAttribute('aria-expanded') !== 'true');
 });
 
+// Keep a normal profile link alongside the touch-friendly QR control.
+const douyin = document.querySelector('.douyin');
+const qrButton = douyin.querySelector('button');
+const qrCard = document.getElementById('douyin-card');
+qrButton.hidden = false;
+function showQR(open) {
+  qrCard.hidden = !open;
+  qrButton.setAttribute('aria-expanded', String(open));
+  if (!open) return;
+  const trigger = douyin.getBoundingClientRect();
+  const left = Math.max(12, Math.min(trigger.right - 38 - qrCard.offsetWidth / 2, innerWidth - qrCard.offsetWidth - 12));
+  qrCard.style.left = (left - trigger.left) + 'px';
+  qrCard.classList.toggle('above', trigger.bottom + qrCard.offsetHeight > innerHeight && trigger.top > qrCard.offsetHeight);
+}
+douyin.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showQR(true); });
+douyin.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !douyin.matches(':focus-within')) showQR(false); });
+douyin.querySelector('a').addEventListener('focus', () => showQR(true));
+douyin.addEventListener('focusout', e => { if (!douyin.contains(e.relatedTarget)) showQR(false); });
+qrButton.addEventListener('click', event => showQR(event.pointerType === 'mouse' || qrCard.hidden));
+document.addEventListener('pointerdown', e => { if (!douyin.contains(e.target)) showQR(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') showQR(false); });
+window.addEventListener('resize', () => { if (!qrCard.hidden) showQR(true); });
+
+const paperFilters = document.querySelector('.paper-filters');
+const papers = document.querySelectorAll('.paper');
+paperFilters.hidden = false;
+function filterPapers(status) {
+  for (const item of papers) item.hidden = status !== 'all' && item.dataset.status !== status;
+  for (const button of paperFilters.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.pub === status));
+  }
+}
+paperFilters.addEventListener('click', e => {
+  if (e.target.dataset.pub) filterPapers(e.target.dataset.pub);
+});
+// News links must still reach a paper hidden by the current filter.
+function revealPaper(hash) {
+  const paper = document.getElementById(hash.slice(1));
+  if (paper?.matches('.paper[hidden]')) {
+    filterPapers('all');
+    paper.scrollIntoView();
+  }
+}
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#"]');
+  if (link) revealPaper(link.hash);
+});
+window.addEventListener('hashchange', () => revealPaper(location.hash));
+
 const dialog = document.querySelector('#figure-dialog');
 document.querySelectorAll('[data-figure]').forEach(button => {
   button.addEventListener('click', () => {

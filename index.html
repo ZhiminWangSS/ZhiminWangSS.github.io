@@ -6,29 +6,23 @@
   <meta name="description" content="Zhimin Wang, Ph.D. student at Tsinghua University. Research, blog posts and publications on embodied intelligence, vision-language navigation, multi-agent collaboration, and language model agents.">
   <meta name="theme-color" content="#ffffff">
   <title>Zhimin Wang | Tsinghua University</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=20261219" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261218-papers">
+  <link rel="stylesheet" href="styles.css?v=20261219">
   <script>
     try {
       if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <script src="site.js?v=20261216-news" defer></script>
+  <script src="site.js?v=20261219" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="wordmark" href="#home" aria-label="Zhimin Wang, home">
-      <svg viewBox="0 0 76 44" width="65" height="40" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <path stroke-width="3.8" d="M7 14Q4 9 21 7Q34 5 33 8C32 12 5 30 4 35C14 31 23 31 31 33M39 8Q30 37 35 34Q43 28 51 12Q45 37 51 32Q62 22 68 5"/>
-          <path stroke-width="2.5" d="M10 22L29 19M12 41Q35 34 62 37"/>
-        </g>
-        <circle cx="69" cy="35.5" r="3.6" fill="var(--accent)"/>
-      </svg>
+      <img src="assets/favicon.svg?v=20261219" width="42" height="42" alt="Zhimin Wang">
     </a>
     <a class="news-shortcut" href="#news">News</a>
     <button class="menu-toggle icon-button" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden>
@@ -55,8 +49,9 @@
     <div class="profile-copy">
       <h1 id="profile-title">Zhimin Wang <span lang="zh">王智民</span></h1>
       <p class="affiliation">Ph.D. Student in Electronic Information <span>·</span> <strong>Tsinghua University</strong></p>
-      <p>I’m advised by <a href="http://zwang.inflexionlab.org/" target="_blank" rel="noopener noreferrer">Prof. Zhi Wang</a> and work with the Agentic and Embodied Large Model Training Group at MMLab@SIGS. I received my bachelor’s degree from Shandong University in 2025.</p>
+      <p>I’m advised by <a href="http://zwang.inflexionlab.org/" target="_blank" rel="noopener noreferrer">Prof. Zhi Wang</a> and work with the Agentic and Embodied Large Model Training Group at <a class="lab-logo" href="https://mmlab-sigs.github.io/groups/agentic-and-embodied-large-model-training-group/" target="_blank" rel="noopener noreferrer" aria-label="Agentic and Embodied Large Model Training Group at MMLab@SIGS"><img src="assets/images/mmlab-sigs.png" width="1600" height="356" alt="MMLab@SIGS"></a>. I received my bachelor’s degree from Shandong University in 2025.</p>
       <p id="research">I study long-horizon decision making for language model agents, with a focus on vision-language navigation, multi-agent collaboration, and GUI agents.</p>
+      <p class="creator"><span class="douyin">I make videos about AI on <a href="https://v.douyin.com/JBLzY1yEZxY/" target="_blank" rel="noopener noreferrer" aria-describedby="douyin-card">Douyin</a>.<button type="button" hidden aria-label="Show Douyin QR code" aria-expanded="false" aria-controls="douyin-card"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1 1h6v6H1zm1.5 1.5v3h3v-3zM9 1h6v6H9zm1.5 1.5v3h3v-3zM1 9h6v6H1zm1.5 1.5v3h3v-3zM9 9h2v2H9zm4 0h2v4h-2zm-2 2h2v2h-2zm-2 2h2v2H9zm4 0h2v2h-2z"/></svg></button><span id="douyin-card" hidden><img src="assets/images/douyin.png" width="302" height="294" alt="Scan with Douyin to open Zhimin Wang’s profile"><span>Scan with Douyin</span></span></span></p>
       <div class="profile-links">
         <a href="mailto:wangzhim25@mails.tsinghua.edu.cn">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 8 6a2 2 0 0 0 2 0l8-6"/></svg>
@@ -148,9 +143,14 @@
   </section>
 
   <section id="publication" class="section" aria-labelledby="publication-title">
-    <div class="section-heading"><h2 id="publication-title">Publications</h2><p>* Equal contribution</p></div>
+    <div class="section-heading"><h2 id="publication-title">Publications</h2><div class="paper-filters" role="group" aria-label="Filter publications" hidden>
+      <button data-pub="all" aria-pressed="true">All</button>
+      <button data-pub="accepted" aria-pressed="false">Accepted</button>
+      <button data-pub="preprint" aria-pressed="false">Preprints</button>
+    </div></div>
+    <div class="paper-summary"><span>5 papers</span><span>2 accepted</span><span>3 preprints</span><span>* Equal contribution</span></div>
     <div class="paper-list">
-    <article class="paper" id="seekvln">
+    <article class="paper" data-status="accepted" id="seekvln">
       <button class="figure-button" data-figure="assets/images/seekvln-framework.webp" data-caption="Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation" aria-label="Enlarge Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation figure">
         <span class="venue-badge" aria-hidden="true">ICLR 2027</span>
         <img src="assets/images/seekvln-framework.webp" width="1400" height="788" loading="lazy" alt="SeekVLN framework: evidence-seeking navigation, reverse data generation, and contrastive policy optimization">
@@ -158,13 +158,13 @@
       </button>
       <div class="paper-copy">
         <h3><a href="https://arxiv.org/pdf/2609.37353" target="_blank" rel="noopener noreferrer">Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation</a></h3>
+        <p class="tldr">Learns when to gather visual evidence before acting to improve progress grounding in long-horizon navigation.</p>
         <p class="authors"><strong>Zhimin Wang</strong>, Meiyuan Zhu, Duo Wu, Linjia Kang, et al.</p>
         <p class="venue">ICLR 2027 · Accepted</p>
-        <p class="tldr"><strong>TL;DR:</strong> Learns when to gather visual evidence before acting to improve progress grounding in long-horizon navigation.</p>
-        <p class="paper-links"><a href="https://arxiv.org/pdf/2609.37353" target="_blank" rel="noopener noreferrer">Paper</a> <a href="https://zhiminwangss.github.io/seekvln-project/" target="_blank" rel="noopener noreferrer">Project</a></p>
+        <p class="paper-links"><a href="https://arxiv.org/pdf/2609.37353" target="_blank" rel="noopener noreferrer">arXiv</a> <a href="https://zhiminwangss.github.io/seekvln-project/" target="_blank" rel="noopener noreferrer">Project ↗</a> <a href="https://github.com/ZhiminWangSS/SeekVLN" target="_blank" rel="noopener noreferrer">Code</a> <a href="https://huggingface.co/collections/specialsuzuka/seekvln" target="_blank" rel="noopener noreferrer">Models &amp; Data</a></p>
       </div>
     </article>
-    <article class="paper" id="decopatch">
+    <article class="paper" data-status="accepted" id="decopatch">
       <button class="figure-button" data-figure="assets/images/decopatch-overview.webp" data-caption="DeCoPatch: Revealing Causal Latent Subspaces in Vision-Language Models for GUI Grounding" aria-label="Enlarge DeCoPatch: Revealing Causal Latent Subspaces in Vision-Language Models for GUI Grounding figure">
         <span class="venue-badge" aria-hidden="true">ECCV 2026</span>
         <img src="assets/images/decopatch-overview.webp" width="1400" height="516" loading="lazy" alt="DeCoPatch overview: observations, neuron analysis, intervention, and deployment">
@@ -172,49 +172,49 @@
       </button>
       <div class="paper-copy">
         <h3>DeCoPatch: Revealing Causal Latent Subspaces in Vision-Language Models for GUI Grounding</h3>
+        <p class="tldr">Identifies low-dimensional causal mechanisms in VLMs and applies sparse activation interventions for GUI grounding.</p>
         <p class="authors">Yongkang Zhang*, Linjia Kang*, <strong>Zhimin Wang*</strong>, et al.</p>
         <p class="venue">ECCV 2026 · Accepted [THU-A]</p>
-        <p class="tldr"><strong>TL;DR:</strong> Identifies low-dimensional causal mechanisms in VLMs and applies sparse activation interventions for GUI grounding.</p>
 
       </div>
     </article>
-    <article class="paper">
+    <article class="paper" data-status="preprint">
       <button class="figure-button" data-figure="assets/images/mobilegen-overview.webp" data-caption="Learning with Challenges: Adaptive Difficulty-Aware Data Generation for Mobile GUI Agent Training" aria-label="Enlarge Learning with Challenges: Adaptive Difficulty-Aware Data Generation for Mobile GUI Agent Training figure">
         <img src="assets/images/mobilegen-overview.webp" width="1400" height="875" loading="lazy" alt="Learning with Challenges framework: capability profiling, difficulty distribution, and difficulty-aware trajectory generation">
         <span class="figure-hint" aria-hidden="true">Enlarge</span>
       </button>
       <div class="paper-copy">
         <h3><a href="https://arxiv.org/abs/2601.22781" target="_blank" rel="noopener noreferrer">Learning with Challenges: Adaptive Difficulty-Aware Data Generation for Mobile GUI Agent Training</a></h3>
+        <p class="tldr">Profiles agent capabilities and generates tasks and trajectories with adaptive structural and semantic difficulty.</p>
         <p class="authors">Linjia Kang*, <strong>Zhimin Wang*</strong>, Yongkang Zhang*, et al.</p>
         <p class="venue">arXiv preprint, 2026 · Under review [CCF-A]</p>
-        <p class="tldr"><strong>TL;DR:</strong> Profiles agent capabilities and generates tasks and trajectories with adaptive structural and semantic difficulty.</p>
-        <p class="paper-links"><a href="https://arxiv.org/abs/2601.22781" target="_blank" rel="noopener noreferrer">Paper</a></p>
+        <p class="paper-links"><a href="https://arxiv.org/abs/2601.22781" target="_blank" rel="noopener noreferrer">arXiv</a></p>
       </div>
     </article>
-    <article class="paper">
+    <article class="paper" data-status="preprint">
       <button class="figure-button" data-figure="assets/images/network-overview.webp" data-caption="Large Language Models as Generalist Policies for Network Optimization" aria-label="Enlarge Large Language Models as Generalist Policies for Network Optimization figure">
         <img src="assets/images/network-overview.webp" width="855" height="395" loading="lazy" alt="Network optimization paper Figure 1 comparing specialist-driven and LLM-based generalist policies">
         <span class="figure-hint" aria-hidden="true">Enlarge</span>
       </button>
       <div class="paper-copy">
         <h3><a href="https://arxiv.org/abs/2512.11839" target="_blank" rel="noopener noreferrer">Large Language Models as Generalist Policies for Network Optimization</a></h3>
+        <p class="tldr">Aligns LLMs to networking tasks and routes simpler control cases to a lightweight policy.</p>
         <p class="authors">Duo Wu, Linjia Kang, <strong>Zhimin Wang</strong>, et al.</p>
         <p class="venue">arXiv preprint, 2025 · In submission to Nature Communications</p>
-        <p class="tldr"><strong>TL;DR:</strong> Aligns LLMs to networking tasks and routes simpler control cases to a lightweight policy.</p>
-        <p class="paper-links"><a href="https://arxiv.org/abs/2512.11839" target="_blank" rel="noopener noreferrer">Paper</a></p>
+        <p class="paper-links"><a href="https://arxiv.org/abs/2512.11839" target="_blank" rel="noopener noreferrer">arXiv</a></p>
       </div>
     </article>
-    <article class="paper">
+    <article class="paper" data-status="preprint">
       <button class="figure-button" data-figure="assets/images/cobel-framework.webp" data-caption="CoBel-World: Harnessing LLM Reasoning to Build a Collaborative Belief World for Optimizing Embodied Multi-Agent Collaboration" aria-label="Enlarge CoBel-World: Harnessing LLM Reasoning to Build a Collaborative Belief World for Optimizing Embodied Multi-Agent Collaboration figure">
         <img src="assets/images/cobel-framework.webp" width="1400" height="802" loading="lazy" alt="CoBel-World framework linking observations, symbolic beliefs, collaborative reasoning, and planning">
         <span class="figure-hint" aria-hidden="true">Enlarge</span>
       </button>
       <div class="paper-copy">
         <h3><a href="https://arxiv.org/abs/2509.21981" target="_blank" rel="noopener noreferrer">CoBel-World: Harnessing LLM Reasoning to Build a Collaborative Belief World for Optimizing Embodied Multi-Agent Collaboration</a></h3>
+        <p class="tldr">Uses LLM reasoning to model shared beliefs for embodied multi-agent collaboration with less coordination overhead.</p>
         <p class="authors"><strong>Zhimin Wang*</strong>, Duo Wu*, Shaokang He*, et al.</p>
         <p class="venue">arXiv preprint, 2025 · Under review [CCF-A]</p>
-        <p class="tldr"><strong>TL;DR:</strong> Uses LLM reasoning to model shared beliefs for embodied multi-agent collaboration with less coordination overhead.</p>
-        <p class="paper-links"><a href="https://arxiv.org/abs/2509.21981" target="_blank" rel="noopener noreferrer">Paper</a></p>
+        <p class="paper-links"><a href="https://arxiv.org/abs/2509.21981" target="_blank" rel="noopener noreferrer">arXiv</a></p>
       </div>
     </article>
     </div>
