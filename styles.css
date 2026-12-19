@@ -215,8 +215,10 @@ video { position: absolute; inset: 0; width: 100%; height: 100%; background: #15
 .demo-note, .video-status, .video-direct-link { font-size: 13px; color: var(--muted); margin-top: 12px; }
 .record { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 16px; margin: 13px 0; }
 .record-date { color: var(--muted); font-size: 13px; padding-top: 2px; }
-#experience .record { align-items: start; margin-block: 20px; }
-.employer { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: start; }
+.record.employer { grid-template-columns: 138px 64px minmax(0, 1fr); gap: 2px 14px; align-items: center; margin-block: 20px; }
+.employer .record-date { padding-top: 0; }
+.record.employer h3 { margin: 0; }
+.employer p:not(.record-date) { grid-column: -2; }
 .employer img { width: 64px; height: 36px; object-fit: contain; }
 [data-theme="dark"] .employer img { background: white; border-radius: 5px; padding: 4px; }
 .record h3 { font-size: 14px; margin-bottom: 2px; }
@@ -341,6 +343,8 @@ dialog p { font-size: 13px; margin-top: 12px; }
   .demo-note { font-size: 12px; }
   .record { grid-template-columns: 1fr; gap: 3px; margin: 14px 0; }
   .record-date { font-size: 12px; }
+  .record.employer { grid-template-columns: 64px minmax(0, 1fr); }
+  .employer .record-date { grid-column: 1 / -1; }
   .compact-list { font-size: 13px; }
   .contact > p { font-size: 13px; }
   .play-disc { width: 44px; height: 44px; font-size: 16px; }
