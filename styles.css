@@ -167,7 +167,7 @@ h1 span { display: inline-block; margin-left: 6px; font: 400 .44em/1.2 'Kaiti SC
 .paper-summary { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; padding-bottom: 14px; font-size: 12px; color: var(--muted); }
 .paper-summary span:first-child { color: var(--ink); font-weight: 600; }
 .paper-summary span:last-child { margin-left: auto; }
-.paper-list { display: grid; counter-reset: paper; border: 1px solid var(--line); border-radius: 12px; padding-inline: clamp(14px,2cqi,24px); }
+.paper-list { display: grid; counter-reset: paper; padding-inline: clamp(14px,2cqi,24px); }
 .paper { counter-increment: paper; display: grid; grid-template-columns: 20px clamp(150px, 25%, 260px) minmax(0, 1fr); gap: clamp(14px, 2cqi, 23px); align-items: center; padding-block: 22px; }
 .paper:not([hidden]) ~ .paper { border-top: 1px solid var(--line); }
 .paper::before { content: counter(paper, decimal-leading-zero); font: 12px/1.6 ui-monospace, monospace; color: var(--muted); align-self: start; }
